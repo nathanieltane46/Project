@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiwi explainer</title>
+<meta name="claude:search" content="A short animated explainer in which a low-poly kiwi bird in a blue suit stands in a backyard and talks about itself, one sentence at a time, changing pose with each line. It is rendered in a chunky retro 3D style: tiny resolution, wobbly snapped vertices and dithered colour, like an early games console. Halfway through the bird is sliced open to show its huge egg, with a label. Viewers can play, pause, step through the lines or jump to any line in the transcript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful nature-doc host, told by the bird itself
+   IDEA: a cartridge-era game cutscene, dialogue box and all
+   PICTURE: the 270x480 backyard stage, upscaled with hard pixels
+   COLOUR and TYPE: night-garden green ground, suit blue, cream text, egg-yolk accent; Pixelify Sans + Silkscreen
+   LAYOUT: stage left, title, controls and transcript right; stacks title, stage, controls on phones */
+:root{color-scheme:dark;--bg:#13241a;--panel:#1b3323;--ink:#f4eedb;--mute:#aebd9f;--suit:#2f5bd3;--acc:#ffcf4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:clamp(16px,3vw,40px) max(4vw,16px);display:grid;
+  grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stage head" "stage side";gap:0 clamp(20px,4vw,56px);align-items:start}
+header{grid-area:head}
+.side{grid-area:side}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:600;text-wrap:balance}
+.spec{color:var(--mute);margin:0 0 20px;max-width:46ch}
+.stage{grid-area:stage;position:relative;width:calc(min(86vh,920px)*.5625);max-width:100%;aspect-ratio:270/480;
+  container-type:inline-size;background:#000;border:4px solid #08110b;box-shadow:0 0 0 2px #3c6243,0 18px 40px #0008}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas{image-rendering:pixelated;cursor:pointer}
+svg{pointer-events:none;font-family:Silkscreen,monospace}
+.wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:5cqw}
+.cap{position:absolute;left:4%;right:4%;bottom:3%;background:#0c1638ee;border:.9cqw solid var(--ink);
+  box-shadow:0 0 0 .9cqw #0c1638;padding:3cqw 4.4cqw;font-size:5.4cqw;line-height:1.28;min-height:23cqw;margin:0}
+.cap b{display:block;color:var(--acc);font:400 3.8cqw/1.3 Silkscreen,monospace;margin-bottom:1cqw}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid #3c6243;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl .n{color:var(--mute);margin-left:4px;white-space:nowrap}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
+ol button{width:100%;text-align:left;border-color:transparent;background:none;padding:8px 10px 8px 44px;position:relative;line-height:1.35;color:var(--mute)}
+ol button::before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:8px;font:13px/1.6 Silkscreen,monospace}
+ol button[aria-current=true]{color:var(--ink);background:var(--panel);border-color:var(--suit)}
+ol button[aria-current=true]::before{color:var(--acc)}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "side"}
+  .stage{margin:0 auto 18px}.spec{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>The kiwi, explained by a kiwi</h1>
+    <p class="spec" id="spec">A low-poly kiwi with flat shading and 64-pixel textures painted in code, rendered at 270 × 480 with no smoothing, snapped vertices and dithered colour.</p>
+  </header>
+  <div class="stage" id="stage">
+    <div class="wait" id="wait">Loading…</div>
+    <svg viewBox="0 0 270 480" shape-rendering="crispEdges" aria-hidden="true">
+      <g id="lab" opacity="0">
+        <polyline id="ln" fill="none" stroke="#ffcf4a" stroke-width="2"/>
+        <rect id="lb" width="124" height="34" fill="#0c1638" stroke="#ffcf4a" stroke-width="2"/>
+        <text id="lt1" font-size="10" fill="#ffcf4a">EGG</text>
+        <text id="lt2" font-size="7" fill="#f4eedb">20% of mum's weight</text>
+      </g>
+      <text id="hud" x="7" y="14" font-size="7" fill="#f4eedb"></text>
+    </svg>
+    <p class="cap" aria-live="polite"><b id="who">KIWI</b><span id="cap"></span></p>
+  </div>
+  <div class="side">
+    <div class="ctl">
+      <button id="prev" aria-label="Previous line">◀ Prev</button>
+      <button id="play">Pause</button>
+      <button id="next" aria-label="Next line">Next ▶</button>
+      <span class="n" id="count"></span>
+    </div>
+    <ol id="list"></ol>
+  </div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+// Each line: caption, pose targets (merged over BASE) and an extra motion.
+const BASE={tilt:0,yaw:0,headPitch:0,headYaw:0,wingL:.15,wingR:.15,crouch:0,slice:0,cam:3.9,x:0};
+const PROFILE={yaw:-Math.PI/2,x:.32,cam:4.7};
+const S=[
+  {t:"Kia ora! I'm a kiwi, and this is my good suit.",p:{wingR:2.5,headYaw:.2},fx:'wave'},
+  {t:"I'm a bird, but I can't fly. My wings are only about 3 cm long.",p:{wingL:1.3,wingR:1.3,headPitch:-.25,tilt:-.1},fx:'flap'},
+  {t:"My nostrils sit at the very tip of my beak, so I can sniff out worms underground.",p:{tilt:.55,headPitch:.75,cam:3.4,crouch:.15},fx:'sniff'},
+  {t:"I come out at night, and whiskers on my face help me feel my way in the dark.",p:{crouch:.25,yaw:.35,tilt:.15},fx:'look'},
+  {t:"Now for the surprising part. Let's slice me open.",p:{...PROFILE,slice:1,wingL:.6,wingR:.6,headYaw:.7}},
+  {t:"That's an egg. It can weigh 20% of the mother's body.",p:{...PROFILE,slice:1,wingR:1.1,headYaw:.6,headPitch:.25},fx:'label'},
+  {t:"It's so big that, near the end, there's barely room left in her for food.",p:{...PROFILE,slice:1,tilt:-.25,wingL:.45,wingR:.45,crouch:.1,headPitch:-.2},fx:'label'},
+  {t:"Then dad sits on the egg, often for around 80 days.",p:{crouch:.65,headPitch:.3,headYaw:-.3,wingL:.05,wingR:.05,cam:3.6}},
+  {t:"There are only about 68,000 of us left, so please keep your dog on a lead.",p:{wingR:1.9,headPitch:-.1},fx:'wag'},
+  {t:"Ka kite anō. See you later!",p:{tilt:.35,headPitch:.35,wingL:1.7,wingR:1.7,cam:4.2},fx:'bow'},
+];
+const W=270,H=480;
+const stage=document.getElementById('stage');
+const canvas=document.createElement('canvas');stage.prepend(canvas);
+THREE.ColorManagement.enabled=false; // keep painted colours exactly as painted
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false});
+renderer.setPixelRatio(1);renderer.setSize(W,H,false);
+renderer.outputColorSpace=THREE.LinearSRGBColorSpace;
+renderer.localClippingEnabled=true;
+document.getElementById('wait').remove();
+
+// Seeded random so the hand-painted textures look the same on every load.
+let seed=11;const rnd=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const tex=(paint,rx=1,ry=rx)=>{const c=document.createElement('canvas');c.width=c.height=64;paint(c.getContext('2d'));
+  const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t};
+const dots=(g,cols,n,w=1,h=1,y0=0,y1=64)=>{for(let i=0;i<n;i++){g.fillStyle=cols[i%cols.length];g.fillRect(rnd()*64|0,y0+rnd()*(y1-y0)|0,w,h)}};
+const poly=(g,c,pts)=>{g.fillStyle=c;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill()};
+const FEATHER=['#5e3f25','#94693f','#4a311c'];
+const T={
+  feather:tex(g=>{g.fillStyle='#7a5534';g.fillRect(0,0,64,64);dots(g,FEATHER,520,1,3)}),
+  // Sphere UVs put the bird's front (+Z) at u=0.25, so the shirt and tie are centred on x=16.
+  suit:tex(g=>{g.fillStyle='#2a55c9';g.fillRect(0,0,64,64);dots(g,['#244bb3','#3462dd'],260,1,2);
+    g.fillStyle='#7a5534';g.fillRect(0,0,64,8);g.fillRect(0,58,64,6);dots(g,FEATHER,90,1,3,0,8);dots(g,FEATHER,60,1,2,58,64);
+    poly(g,'#1d3f9c',[[5,8],[11,8],[16,31],[8,22]]);poly(g,'#1d3f9c',[[27,8],[21,8],[16,31],[24,22]]);
+    poly(g,'#f4f1e8',[[11,8],[21,8],[16,30]]);poly(g,'#d6303a',[[15,9],[17,9],[18.5,23],[16,27],[13.5,23]]);
+    g.fillStyle='#e9c46a';g.fillRect(15,35,2,2);g.fillRect(15,42,2,2);
+    g.fillStyle='#f4f1e8';g.fillRect(25,20,4,2)}),
+  sleeve:tex(g=>{g.fillStyle='#2a55c9';g.fillRect(0,0,64,64);dots(g,['#244bb3','#3462dd'],200,1,2);g.fillStyle='#f4f1e8';g.fillRect(0,50,64,14)}),
+  beak:tex(g=>{g.fillStyle='#d9c79a';g.fillRect(0,0,64,64);dots(g,['#b9a777','#e8dcb6'],160,3,1)}),
+  leg:tex(g=>{g.fillStyle='#a58d7a';g.fillRect(0,0,64,64);for(let y=0;y<64;y+=6)for(let x=(y/6%2)*3;x<64;x+=6){g.fillStyle='#8a7462';g.fillRect(x,y,4,1)}}),
+  egg:tex(g=>{g.fillStyle='#f1ece0';g.fillRect(0,0,64,64);dots(g,['#d8d0bd','#e6dfcc'],140,2,1)}),
+  grass:tex(g=>{g.fillStyle='#3f7d34';g.fillRect(0,0,64,64);dots(g,['#4f9a3f','#2f6528','#5aab47','#376f2d'],900,1,2)},14),
+  shrub:tex(g=>{g.fillStyle='#2e6b33';g.fillRect(0,0,64,64);dots(g,['#3f8a3e','#1f4d24','#57a34a'],600,2,2)}),
+  fence:tex(g=>{g.fillStyle='#8f653d';g.fillRect(0,22,64,5);g.fillRect(0,50,64,5);
+    for(let x=0;x<64;x+=16){poly(g,'#b98a5a',[[x+1,64],[x+1,9],[x+7.5,2],[x+14,9],[x+14,64]]);
+      g.fillStyle='#a27648';for(let i=0;i<7;i++)g.fillRect(x+2+(rnd()*11|0),12+(rnd()*44|0),1,6);
+      g.fillStyle='#5b4027';g.fillRect(x+7,24,1,1);g.fillRect(x+7,52,1,1)}},7,1),
+  sky:tex(g=>{const gr=g.createLinearGradient(0,0,0,64);gr.addColorStop(0,'#3e6fc9');gr.addColorStop(.6,'#9db8e0');gr.addColorStop(1,'#f3c98f');
+    g.fillStyle=gr;g.fillRect(0,0,64,64);g.fillStyle='#fff5dc';g.fillRect(46,10,7,7);
+    g.fillStyle='#eef2fb';[[6,14,14],[10,12,8],[30,24,16],[34,22,8]].forEach(([x,y,w])=>g.fillRect(x,y,w,3))}),
+  shadow:tex(g=>{const gr=g.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'#000a');gr.addColorStop(1,'#0000');g.fillStyle=gr;g.fillRect(0,0,64,64)}),
+};
+T.fence.repeat.set(7,1);
+
+// Snap every projected vertex to a 2-pixel grid; on cut materials, paint inside faces as flesh.
+const psx=(m,inner)=>{m.onBeforeCompile=s=>{
+  s.vertexShader=s.vertexShader.replace('#include <project_vertex>',
+    '#include <project_vertex>\nvec2 sn=vec2(67.5,120.);gl_Position.xy=floor(gl_Position.xy/gl_Position.w*sn+.5)/sn*gl_Position.w;');
+  if(inner)s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(!gl_FrontFacing)diffuseColor.rgb=vec3(.8,.38,.34);');
+};m.customProgramCacheKey=()=>'psx'+(inner?1:0);return m};
+const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),1);
+const mat=(map,o={})=>psx(new THREE.MeshPhongMaterial({map,flatShading:true,shininess:4,specular:0x111111,...o}),o.clippingPlanes);
+const M={feather:mat(T.feather),beak:mat(T.beak),leg:mat(T.leg),egg:mat(T.egg),grass:mat(T.grass),shrub:mat(T.shrub),
+  suit:mat(T.suit,{clippingPlanes:[clip],side:THREE.DoubleSide}),sleeve:mat(T.sleeve,{clippingPlanes:[clip],side:THREE.DoubleSide}),
+  fence:mat(T.fence,{alphaTest:.5,side:THREE.DoubleSide}),eye:psx(new THREE.MeshBasicMaterial({color:0x0b0b0b})),
+  shadow:psx(new THREE.MeshBasicMaterial({map:T.shadow,transparent:true,depthWrite:false})),
+  whisker:psx(new THREE.LineBasicMaterial({color:0x2b1d12}))};
+
+const scene=new THREE.Scene();scene.background=T.sky;
+scene.add(new THREE.HemisphereLight(0xdfe9ff,0x50703c,2.2));
+const sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.position.set(2.5,4,3);scene.add(sun);
+const add=(parent,geo,m,pos=[0,0,0],scale)=>{const o=new THREE.Mesh(geo,m);o.position.set(...pos);if(scale)o.scale.set(...scale);parent.add(o);return o};
+const group=(parent,pos=[0,0,0])=>{const g=new THREE.Group();g.position.set(...pos);parent.add(g);return g};
+
+// Backyard
+add(scene,new THREE.PlaneGeometry(28,28),M.grass).rotation.x=-Math.PI/2;
+add(scene,new THREE.PlaneGeometry(14,1.5),M.fence,[0,.75,-2.8]);
+add(scene,new THREE.IcosahedronGeometry(.7,0),M.shrub,[-1.7,.4,-2.3],[1,.8,1]);
+add(scene,new THREE.IcosahedronGeometry(.6,0),M.shrub,[1.8,.35,-2.4],[1.2,.75,1]);
+add(scene,new THREE.IcosahedronGeometry(.35,0),M.shrub,[1.2,.2,-2.1]);
+const blob=add(scene,new THREE.PlaneGeometry(1.1,1.1),M.shadow,[0,.01,0]);blob.rotation.x=-Math.PI/2;
+
+// The kiwi: root at the feet, facing +Z.
+const kiwi=group(scene);
+const hips=group(kiwi,[0,.42,0]);
+const body=group(hips,[0,.36,0]);
+add(body,new THREE.SphereGeometry(1,8,6),M.suit,[0,0,0],[.5,.46,.62]);
+const egg=add(body,new THREE.SphereGeometry(1,6,4),M.egg,[0,-.07,-.05],[.27,.27,.37]);
+const head=group(body,[0,.3,.42]);
+add(head,new THREE.SphereGeometry(.21,6,4),M.feather,[0,0,0],[1,.95,1.1]);
+const beakGeo=new THREE.ConeGeometry(.05,.5,5,1,true).rotateX(Math.PI/2).translate(0,0,.42);
+add(head,beakGeo,M.beak).rotation.x=.38;
+for(const s of[-1,1])add(head,new THREE.OctahedronGeometry(.032),M.eye,[s*.13,.07,.14]);
+const wv=[];for(const s of[-1,1])for(const a of[-.25,0,.25])wv.push(s*.06,-.02,.2,s*.3,-.02+a*.5,.26+a*.2);
+head.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(wv,3)),M.whisker));
+const wings=[-1,1].map(s=>{const w=group(body,[s*.46,.08,.12]);add(w,new THREE.CylinderGeometry(.07,.09,.24,4,1).translate(0,-.12,0),M.sleeve);return w});
+const legs=[-1,1].map(s=>{const l=group(hips,[s*.17,0,0]);add(l,new THREE.CylinderGeometry(.055,.065,.42,4,1,true).translate(0,-.21,0),M.leg);return l});
+for(const s of[-1,1])add(kiwi,new THREE.BoxGeometry(.16,.035,.24),M.leg,[s*.17,.018,.06]);
+
+let tris=0;kiwi.traverse(o=>{if(o.isMesh){const g=o.geometry;tris+=(g.index?g.index.count:g.attributes.position.count)/3}});
+console.assert(tris<=300,'kiwi is over its 300-triangle budget',tris);
+document.getElementById('hud').textContent=tris+' TRIS';
+document.getElementById('spec').textContent=`A low-poly kiwi (${tris} triangles, flat shaded) with 64-pixel textures painted in code, rendered at 270 × 480 with no smoothing, snapped vertices and dithered colour. A new pose for every sentence.`;
+
+const camera=new THREE.PerspectiveCamera(38,W/H,.1,60);
+
+// Post pass: ordered 4x4 Bayer dither down to 10 levels per channel.
+const rt=new THREE.WebGLRenderTarget(W,H,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});
+const post=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{t:{value:rt.texture}},depthTest:false,
+  vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`uniform sampler2D t;varying vec2 u;
+const float B[16]=float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
+void main(){vec3 c=texture2D(t,u).rgb;ivec2 p=ivec2(gl_FragCoord.xy)%4;float d=(B[p.y*4+p.x]+.5)/16.;gl_FragColor=vec4(floor(c*10.+d)/10.,1.);}`}));
+post.frustumCulled=false;const postScene=new THREE.Scene();postScene.add(post);const postCam=new THREE.Camera();
+
+// Script player
+const $=id=>document.getElementById(id);
+const list=$('list'),capEl=$('cap'),countEl=$('count'),playBtn=$('play');
+list.innerHTML=S.map((s,i)=>`<li><button data-i="${i}">${s.t}</button></li>`).join('');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0,tIn=0,playing=true;
+const cur={...BASE};
+const dur=s=>Math.max(3.6,1.4+s.t.split(' ').length*.34);
+const go=n=>{i=(n+S.length)%S.length;tIn=0;capEl.textContent=S[i].t;countEl.textContent=`${i+1} / ${S.length}`;
+  list.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i))};
+const setPlay=p=>{playing=p;playBtn.textContent=p?'Pause':'Play'};
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);playBtn.onclick=()=>setPlay(!playing);
+canvas.onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(e.target.closest('button'))return;
+  if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft')go(i-1);else if(e.key===' '){e.preventDefault();setPlay(!playing)}});
+go(0);
+
+const v=new THREE.Vector3(),lab=$('lab');
+const place=()=>{egg.getWorldPosition(v).project(camera);
+  const ex=Math.round((v.x+1)/2*W),ey=Math.round((1-v.y)/2*H),bx=Math.min(Math.max(ex-30,6),W-130),by=Math.max(ey-150,24);
+  $('ln').setAttribute('points',`${ex},${ey} ${ex},${by+34}`);
+  $('lb').setAttribute('x',bx);$('lb').setAttribute('y',by);
+  $('lt1').setAttribute('x',bx+7);$('lt1').setAttribute('y',by+14);$('lt2').setAttribute('x',bx+7);$('lt2').setAttribute('y',by+27)};
+
+let last=performance.now(),time=0;
+const frame=now=>{const dt=Math.min((now-last)/1000,.1);last=now;time+=dt;
+  if(playing&&(tIn+=dt)>dur(S[i]))go(i+1);
+  const s=S[i],tgt={...BASE,...s.p};
+  for(const k in cur){const rate=k==='slice'?1.8:7;cur[k]+=(tgt[k]-cur[k])*(reduced?1:1-Math.exp(-dt*rate))}
+  const m=reduced?0:1,fx=s.fx,w=time;
+  let wl=cur.wingL,wr=cur.wingR,hp=cur.headPitch,hy=cur.headYaw,tilt=cur.tilt;
+  if(fx==='wave')wr+=Math.sin(w*10)*.35*m;
+  if(fx==='flap'){wl+=Math.sin(w*26)*.35*m;wr+=Math.sin(w*26)*.35*m}
+  if(fx==='sniff')hp+=Math.sin(w*15)*.07*m;
+  if(fx==='look')hy+=Math.sin(w*1.6)*.75*m;
+  if(fx==='wag')wr+=Math.sin(w*9)*.25*m;
+  if(fx==='bow')tilt+=Math.sin(Math.min(tIn,1.2)/1.2*Math.PI)*.15*m;
+  const squat=1-cur.crouch*.6;
+  kiwi.position.x=cur.x;kiwi.rotation.y=cur.yaw;blob.position.x=cur.x;
+  hips.position.y=.42*squat+Math.sin(w*2.2)*.012*m;legs.forEach(l=>l.scale.y=squat);
+  body.rotation.x=tilt;head.rotation.set(hp,hy,0);
+  wings[0].rotation.z=-wl;wings[1].rotation.z=wr;
+  clip.constant=.8-.8*cur.slice;
+  camera.position.set(0,.55+cur.cam*.14,cur.cam);camera.lookAt(0,.5,0);
+  const show=fx==='label'&&cur.slice>.9;lab.setAttribute('opacity',show?1:0);if(show)place();
+  renderer.setRenderTarget(rt);renderer.render(scene,camera);
+  renderer.setRenderTarget(null);renderer.render(postScene,postCam);
+  requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
