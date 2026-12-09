@@ -11,3 +11,5 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+// 3D scenes need WebGL; "angle" works without a GPU.
+Config.setChromiumOpenGlRenderer("angle");

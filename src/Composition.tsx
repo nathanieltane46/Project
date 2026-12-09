@@ -1,3 +1,4 @@
+import { ThreeCanvas } from "@remotion/three";
 import {
   AbsoluteFill,
   Composition,
@@ -9,7 +10,7 @@ import {
 } from "remotion";
 
 const SCENE = 120; // 4s per scene at 30fps
-const scenes = [Title, Counter, Bars, List, Outro];
+const scenes = [Title, Counter, Bars, Cube3D, List, Outro];
 
 export const MyComposition = () => {
   return (
@@ -186,5 +187,55 @@ function Outro() {
     <div style={{ fontSize: 110, transform: `scale(${s})`, opacity: s }}>
       Thanks for watching
     </div>
+  );
+}
+
+function Cube3D() {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const s = useSpring(0);
+  return (
+    <AbsoluteFill>
+      <ThreeCanvas width={width} height={height}>
+        <ambientLight intensity={0.4} />
+        <pointLight position={[5, 5, 5]} intensity={150} />
+        <pointLight position={[-5, -3, 4]} intensity={60} color="#88aaff" />
+        <mesh
+          scale={s}
+          rotation={[frame * 0.03, frame * 0.04, 0]}
+          position={[-2.2, 0, 0]}
+        >
+          <torusKnotGeometry args={[0.9, 0.3, 128, 32]} />
+          <meshStandardMaterial
+            color="#ffb347"
+            metalness={0.3}
+            roughness={0.3}
+          />
+        </mesh>
+        <mesh
+          scale={useSpring(10)}
+          rotation={[frame * 0.05, frame * 0.03, 0]}
+          position={[2.2, 0, 0]}
+        >
+          <boxGeometry args={[1.6, 1.6, 1.6]} />
+          <meshStandardMaterial
+            color="#7ee8fa"
+            metalness={0.2}
+            roughness={0.4}
+          />
+        </mesh>
+      </ThreeCanvas>
+      <AbsoluteFill
+        style={{
+          justifyContent: "flex-end",
+          alignItems: "center",
+          paddingBottom: 60,
+        }}
+      >
+        <Pop delay={20}>
+          <div style={{ fontSize: 56 }}>Now in 3D</div>
+        </Pop>
+      </AbsoluteFill>
+    </AbsoluteFill>
   );
 }
