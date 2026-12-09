@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #1c1712; font-family: "IBM Plex Mono"; }
+    #s1-wrap { position: absolute; inset: 0; }
+    #s1-head { position: absolute; top: 330px; left: 120px; font-family: "League Gothic"; font-size: 178px; line-height: 0.88; text-transform: uppercase; }
+    #s1-head .red { color: #861710; }
+    #s1-stamp { position: absolute; top: 800px; left: 150px; color: #861710; border: 8px solid #861710; border-radius: 6px; padding: 8px 26px; font-weight: 700; font-size: 64px; letter-spacing: 0.04em; mix-blend-mode: multiply; }
+    #s1-sub { position: absolute; top: 1010px; left: 124px; font-weight: 700; font-size: 40px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div id="s1-wrap">
+      <h1 id="s1-head">This dead man<br />fooled <span class="red">Hitler</span></h1>
+      <div id="s1-stamp">MOST SECRET</div>
+      <div id="s1-sub">A TRUE STORY · 1943</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-stamp", { opacity: 0, scale: 2.4, rotation: -8 }, { opacity: 0.92, scale: 1, rotation: -8, duration: 0.16, ease: "power4.in" }, 0.5);
+    tl.fromTo("#s1-sub", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.75, ease: "steps(19)" }, 1.0);
+    tl.fromTo("#s1-wrap", { y: 0, opacity: 1, filter: "blur(0px)" }, { y: -280, opacity: 0, filter: "blur(14px)", duration: 0.3, ease: "power3.in" }, 2.69);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

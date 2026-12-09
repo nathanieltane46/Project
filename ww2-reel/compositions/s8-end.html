@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #1c1712; font-family: "IBM Plex Mono"; }
+    #s8-date { position: absolute; top: 330px; left: 124px; font-weight: 700; font-size: 48px; white-space: nowrap; }
+    #s8-l2 { position: absolute; top: 410px; left: 120px; font-family: "League Gothic"; font-size: 150px; line-height: 0.9; text-transform: uppercase; }
+    #s8-stamp { position: absolute; top: 820px; left: 150px; color: #861710; border: 9px solid #861710; border-radius: 6px; padding: 10px 30px; font-weight: 700; font-size: 66px; line-height: 1.1; letter-spacing: 0.04em; mix-blend-mode: multiply; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
+    <div id="s8-date">10 JULY 1943</div>
+    <div id="s8-l2"><span class="w">The Allies</span> <span class="w">land</span><br /><span class="w">in Sicily</span></div>
+    <div id="s8-stamp">OPERATION<br />MINCEMEAT</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s8-date", { opacity: 0, x: 120, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.0);
+    tl.fromTo("#s8-l2 .w", { opacity: 0.2, color: "#7a6140" }, { opacity: 1, color: "#1c1712", duration: 0.12, stagger: 0.1 }, 0.3);
+    tl.fromTo("#s8-stamp", { opacity: 0, scale: 2.4, rotation: -6 }, { opacity: 0.92, scale: 1, rotation: -6, duration: 0.16, ease: "power4.in" }, 0.75);
+    window.__timelines["s8"] = tl;
+  </script>
+</template>

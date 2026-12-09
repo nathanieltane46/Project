@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; color: #1c1712; font-family: "IBM Plex Mono"; }
+    #s2-wrap { position: absolute; inset: 0; }
+    #s2-l1 { position: absolute; top: 330px; left: 124px; font-weight: 700; font-size: 46px; line-height: 1.2; }
+    #s2-word { position: absolute; top: 470px; left: 150px; font-family: "League Gothic"; font-size: 330px; line-height: 1; }
+    #s2-circle { position: absolute; top: 450px; left: 100px; width: 700px; height: 380px; overflow: visible; }
+    #s2-l2 { position: absolute; top: 900px; left: 120px; font-family: "League Gothic"; font-size: 150px; line-height: 0.9; text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="s2-wrap">
+      <div id="s2-l1">Spring 1943.<br />The Allies must invade</div>
+      <div id="s2-word">SICILY</div>
+      <svg id="s2-circle" viewBox="0 0 700 380">
+        <path id="s2-ring" pathLength="1" d="M 360 30 C 600 20 690 120 670 210 C 650 320 470 360 330 355 C 150 350 25 300 30 200 C 35 90 190 40 390 45" fill="none" stroke="#861710" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 1" />
+      </svg>
+      <div id="s2-l2"><span class="w">But</span> <span class="w">Germany</span><br /><span class="w">expects</span> <span class="w">it.</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+    tl.fromTo("#s2-word", { opacity: 0, scale: 1.12, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.5);
+    tl.fromTo("#s2-ring", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 1.1);
+    tl.fromTo("#s2-l2 .w", { opacity: 0.25, color: "#7a6140" }, { opacity: 1, color: "#1c1712", duration: 0.12, stagger: 0.09 }, 1.8);
+    tl.fromTo("#s2-wrap", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 3.78);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>
