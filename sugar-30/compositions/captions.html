@@ -1,0 +1,174 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .cap { position: absolute; left: 0; width: 1080px; top: 1150px; text-align: center; font-family: "Archivo Black"; font-size: 58px; line-height: 1.1;
+      color: #fff; opacity: 0; white-space: nowrap; -webkit-text-stroke: 13px #1a1420; paint-order: stroke fill; }
+    .cap b { color: #ffd43b; font-weight: inherit; }
+    #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="flash"></div>
+    <div class="cap" id="cap0">WHAT HAPPENS TO YOUR BODY</div>
+    <div class="cap" id="cap1">IF YOU QUIT SUGAR</div>
+    <div class="cap" id="cap2">FOR <b>30 DAYS?</b></div>
+    <div class="cap" id="cap3"><b>DAYS 1–3:</b></div>
+    <div class="cap" id="cap4">THE CRAVINGS HIT <b>HARD.</b></div>
+    <div class="cap" id="cap5">HEADACHES,</div>
+    <div class="cap" id="cap6">BAD MOODS,</div>
+    <div class="cap" id="cap7">AND EVERY <b>DONUT</b></div>
+    <div class="cap" id="cap8">IS CALLING YOUR NAME.</div>
+    <div class="cap" id="cap9"><b>DAY 7:</b></div>
+    <div class="cap" id="cap10">YOUR TASTE BUDS <b>RESET.</b></div>
+    <div class="cap" id="cap11">FRUIT SUDDENLY TASTES</div>
+    <div class="cap" id="cap12">WAY <b>SWEETER.</b></div>
+    <div class="cap" id="cap13"><b>WEEK 2:</b></div>
+    <div class="cap" id="cap14">NO MORE</div>
+    <div class="cap" id="cap15">SUGAR <b>CRASHES.</b></div>
+    <div class="cap" id="cap16">YOUR ENERGY STAYS</div>
+    <div class="cap" id="cap17"><b>STEADY</b> ALL DAY.</div>
+    <div class="cap" id="cap18"><b>WEEK 3:</b></div>
+    <div class="cap" id="cap19">YOUR TEETH <b>WIN.</b></div>
+    <div class="cap" id="cap20">THE BACTERIA</div>
+    <div class="cap" id="cap21">THAT CAUSE CAVITIES</div>
+    <div class="cap" id="cap22">LOSE THEIR</div>
+    <div class="cap" id="cap23"><b>FAVORITE FOOD.</b></div>
+    <div class="cap" id="cap24"><b>DAY 30:</b></div>
+    <div class="cap" id="cap25">IF YOU ATE A LOT</div>
+    <div class="cap" id="cap26">OF SUGAR BEFORE,</div>
+    <div class="cap" id="cap27">YOU MAY LOSE</div>
+    <div class="cap" id="cap28"><b>BELLY FAT,</b></div>
+    <div class="cap" id="cap29">AND EVEN FAT</div>
+    <div class="cap" id="cap30">AROUND YOUR <b>LIVER.</b></div>
+    <div class="cap" id="cap31">COULD YOU LAST</div>
+    <div class="cap" id="cap32"><b>30 DAYS?</b></div>
+    <div class="cap" id="cap33">COMMENT THE DAY</div>
+    <div class="cap" id="cap34">YOU'D <b>GIVE UP.</b></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 1.6);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 3.8);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 5.1);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 6.7);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 8.2);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 10.35);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 12.9);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 15.05);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 17.2);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 19.3);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 21.2);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 24.55);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 27.1);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 28.75);
+      tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .14, ease: "power2.out", immediateRender: false }, 30.7);
+      tl.set("#cap0", { opacity: 1 }, 0);
+      tl.to("#cap0", { opacity: 0, duration: .06 }, 1.270);
+      tl.set("#cap0", { opacity: 0, visibility: "hidden" }, 1.330);
+      tl.fromTo("#cap1", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 1.6);
+      tl.to("#cap1", { opacity: 0, duration: .06 }, 2.540);
+      tl.set("#cap1", { opacity: 0, visibility: "hidden" }, 2.600);
+      tl.fromTo("#cap2", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 2.6);
+      tl.to("#cap2", { opacity: 0, duration: .06 }, 3.590);
+      tl.set("#cap2", { opacity: 0, visibility: "hidden" }, 3.650);
+      tl.fromTo("#cap3", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 3.8);
+      tl.to("#cap3", { opacity: 0, duration: .06 }, 4.790);
+      tl.set("#cap3", { opacity: 0, visibility: "hidden" }, 4.850);
+      tl.fromTo("#cap4", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 5.1);
+      tl.to("#cap4", { opacity: 0, duration: .06 }, 6.290);
+      tl.set("#cap4", { opacity: 0, visibility: "hidden" }, 6.350);
+      tl.fromTo("#cap5", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 6.72);
+      tl.to("#cap5", { opacity: 0, duration: .06 }, 7.240);
+      tl.set("#cap5", { opacity: 0, visibility: "hidden" }, 7.300);
+      tl.fromTo("#cap6", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 7.45);
+      tl.to("#cap6", { opacity: 0, duration: .06 }, 8.140);
+      tl.set("#cap6", { opacity: 0, visibility: "hidden" }, 8.200);
+      tl.fromTo("#cap7", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 8.27);
+      tl.to("#cap7", { opacity: 0, duration: .06 }, 9.090);
+      tl.set("#cap7", { opacity: 0, visibility: "hidden" }, 9.150);
+      tl.fromTo("#cap8", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 9.15);
+      tl.to("#cap8", { opacity: 0, duration: .06 }, 10.140);
+      tl.set("#cap8", { opacity: 0, visibility: "hidden" }, 10.200);
+      tl.fromTo("#cap9", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 10.35);
+      tl.to("#cap9", { opacity: 0, duration: .06 }, 10.990);
+      tl.set("#cap9", { opacity: 0, visibility: "hidden" }, 11.050);
+      tl.fromTo("#cap10", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 11.22);
+      tl.to("#cap10", { opacity: 0, duration: .06 }, 12.540);
+      tl.set("#cap10", { opacity: 0, visibility: "hidden" }, 12.600);
+      tl.fromTo("#cap11", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 12.95);
+      tl.to("#cap11", { opacity: 0, duration: .06 }, 13.840);
+      tl.set("#cap11", { opacity: 0, visibility: "hidden" }, 13.900);
+      tl.fromTo("#cap12", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 13.9);
+      tl.to("#cap12", { opacity: 0, duration: .06 }, 14.840);
+      tl.set("#cap12", { opacity: 0, visibility: "hidden" }, 14.900);
+      tl.fromTo("#cap13", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 15.05);
+      tl.to("#cap13", { opacity: 0, duration: .06 }, 15.740);
+      tl.set("#cap13", { opacity: 0, visibility: "hidden" }, 15.800);
+      tl.fromTo("#cap14", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 15.8);
+      tl.to("#cap14", { opacity: 0, duration: .06 }, 16.240);
+      tl.set("#cap14", { opacity: 0, visibility: "hidden" }, 16.300);
+      tl.fromTo("#cap15", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 16.3);
+      tl.to("#cap15", { opacity: 0, duration: .06 }, 17.140);
+      tl.set("#cap15", { opacity: 0, visibility: "hidden" }, 17.200);
+      tl.fromTo("#cap16", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 17.22);
+      tl.to("#cap16", { opacity: 0, duration: .06 }, 18.240);
+      tl.set("#cap16", { opacity: 0, visibility: "hidden" }, 18.300);
+      tl.fromTo("#cap17", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 18.3);
+      tl.to("#cap17", { opacity: 0, duration: .06 }, 19.090);
+      tl.set("#cap17", { opacity: 0, visibility: "hidden" }, 19.150);
+      tl.fromTo("#cap18", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 19.3);
+      tl.to("#cap18", { opacity: 0, duration: .06 }, 19.940);
+      tl.set("#cap18", { opacity: 0, visibility: "hidden" }, 20.000);
+      tl.fromTo("#cap19", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 20.0);
+      tl.to("#cap19", { opacity: 0, duration: .06 }, 20.790);
+      tl.set("#cap19", { opacity: 0, visibility: "hidden" }, 20.850);
+      tl.fromTo("#cap20", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 21.2);
+      tl.to("#cap20", { opacity: 0, duration: .06 }, 21.840);
+      tl.set("#cap20", { opacity: 0, visibility: "hidden" }, 21.900);
+      tl.fromTo("#cap21", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 21.9);
+      tl.to("#cap21", { opacity: 0, duration: .06 }, 22.840);
+      tl.set("#cap21", { opacity: 0, visibility: "hidden" }, 22.900);
+      tl.fromTo("#cap22", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 22.9);
+      tl.to("#cap22", { opacity: 0, duration: .06 }, 23.340);
+      tl.set("#cap22", { opacity: 0, visibility: "hidden" }, 23.400);
+      tl.fromTo("#cap23", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 23.4);
+      tl.to("#cap23", { opacity: 0, duration: .06 }, 24.340);
+      tl.set("#cap23", { opacity: 0, visibility: "hidden" }, 24.400);
+      tl.fromTo("#cap24", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 24.55);
+      tl.to("#cap24", { opacity: 0, duration: .06 }, 25.190);
+      tl.set("#cap24", { opacity: 0, visibility: "hidden" }, 25.250);
+      tl.fromTo("#cap25", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 25.48);
+      tl.to("#cap25", { opacity: 0, duration: .06 }, 26.190);
+      tl.set("#cap25", { opacity: 0, visibility: "hidden" }, 26.250);
+      tl.fromTo("#cap26", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 26.25);
+      tl.to("#cap26", { opacity: 0, duration: .06 }, 26.990);
+      tl.set("#cap26", { opacity: 0, visibility: "hidden" }, 27.050);
+      tl.fromTo("#cap27", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 27.29);
+      tl.to("#cap27", { opacity: 0, duration: .06 }, 27.840);
+      tl.set("#cap27", { opacity: 0, visibility: "hidden" }, 27.900);
+      tl.fromTo("#cap28", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 27.9);
+      tl.to("#cap28", { opacity: 0, duration: .06 }, 28.540);
+      tl.set("#cap28", { opacity: 0, visibility: "hidden" }, 28.600);
+      tl.fromTo("#cap29", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 28.85);
+      tl.to("#cap29", { opacity: 0, duration: .06 }, 29.540);
+      tl.set("#cap29", { opacity: 0, visibility: "hidden" }, 29.600);
+      tl.fromTo("#cap30", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 29.6);
+      tl.to("#cap30", { opacity: 0, duration: .06 }, 30.490);
+      tl.set("#cap30", { opacity: 0, visibility: "hidden" }, 30.550);
+      tl.fromTo("#cap31", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 30.7);
+      tl.to("#cap31", { opacity: 0, duration: .06 }, 31.440);
+      tl.set("#cap31", { opacity: 0, visibility: "hidden" }, 31.500);
+      tl.fromTo("#cap32", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 31.5);
+      tl.to("#cap32", { opacity: 0, duration: .06 }, 32.440);
+      tl.set("#cap32", { opacity: 0, visibility: "hidden" }, 32.500);
+      tl.fromTo("#cap33", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 32.7);
+      tl.to("#cap33", { opacity: 0, duration: .06 }, 33.340);
+      tl.set("#cap33", { opacity: 0, visibility: "hidden" }, 33.400);
+      tl.fromTo("#cap34", { opacity: 0, scale: .8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .12, ease: "back.out(2.4)", immediateRender: false }, 33.4);
+      tl.to("#cap34", { opacity: 0, duration: .06 }, 34.890);
+      tl.set("#cap34", { opacity: 0, visibility: "hidden" }, 34.950);
+      tl.set({}, {}, 35.0);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

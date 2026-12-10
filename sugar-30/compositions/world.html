@@ -1,0 +1,92 @@
+<template>
+  <style> #root { position: absolute; inset: 0; background: #000; } #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; } </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920"><canvas id="gl" width="1080" height="1920"></canvas></div>
+  <script>
+(function () {
+  const W = 1080, H = 1920, SHOTS = [[0,1.6,"cubes",[0, 0, 14],[0, 0, 7.5],[0, 0, 0],-0.06,0.06],[1.6,3.8,"cubes",[8, 2, 10],[-6, 3, 10],[0, 0, 0],0,0],[3.8,5.1,"storm",[0, 0, 9],[0, 0, 6.5],[0, 0, 0],0.1,-0.1],[5.1,6.7,"donuts",[0, 1, 11],[0, -1, 9],[0, 0, 0],0,0.1],[6.7,8.2,"storm",[3, 1, 8],[-3, -1, 7],[0, 0, 0],-0.15,0.15],[8.2,10.35,"donuts",[0, 0, 12],[2, 1, 10.5],[0, 0, 0],0,0],[10.35,12.9,"fruit",[0, 4, 12],[6, 2, 9],[0, 0, 0],0,0],[12.9,15.05,"fruit",[0, 0, 6.5],[0, 0, 4.8],[0, 0, 0],0,0.2],[15.05,17.2,"bolts",[0, 0, 10],[0, 0, 7],[0, 0, 0],0,0],[17.2,19.3,"bolts",[0, 0, 8],[0, 0, 2],[0, 0, -10],-0.3,0.3],[19.3,21.2,"tooth",[6, 2, 9],[-6, 2, 9],[0, 0, 0],0,0],[21.2,24.55,"tooth",[0, 1, 6.5],[0, 0, 5.5],[0, 0, 0],0,0.08],[24.55,27.1,"gold",[0, 2, 12],[0, 0, 9],[0, 0, 0],0,0],[27.1,28.75,"gold",[7, 1, 8],[4, 2, 9],[0, 0, 0],0,0],[28.75,30.7,"gold",[-5, 3, 9],[-2, 1, 8],[0, 0, 0],0,0],[30.7,35.0,"cubes",[0, 0, 10],[0, -2, 13],[0, 0, 0],0,0]];
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+  const std = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55 }, o));
+  function stage(bg) { const s = new THREE.Scene(); s.background = new THREE.Color(bg);
+    s.add(new THREE.HemisphereLight(0xffffff, 0x886677, 1.6));
+    const k = new THREE.DirectionalLight(0xfff2dd, 2.4); k.position.set(5, 8, 10); s.add(k);
+    const r = new THREE.DirectionalLight(0xbfe0ff, 1.2); r.position.set(-8, 3, -6); s.add(r); return s; }
+  const sets = {}, anim = {};
+
+  // sugar cubes raining
+  { const s = stage("#ffcfe0"), r = rng(1), geo = new THREE.BoxGeometry(1, 1, 1), mat = std("#ffffff", { roughness: .8 }), cubes = [];
+    for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(geo, mat); s.add(m);
+      cubes.push({ m, x: (r() - .5) * 22, z: -22 + r() * 24, y0: r() * 30, v: 2.5 + r() * 2.5, rx: r() * 3, ry: r() * 3, sc: .5 + r() * .9 }); }
+    sets.cubes = s; anim.cubes = (t) => { for (const c of cubes) { const y = 15 - ((c.y0 + t * c.v) % 30);
+      c.m.position.set(c.x, y, c.z); c.m.rotation.set(c.rx + t * 1.3, c.ry + t, 0); c.m.scale.setScalar(c.sc); } }; }
+  // stormy craving: one giant cube, lightning flicker
+  { const s = stage("#3a0f2a"), cube = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 3), std("#fff4f4", { roughness: .7 })); s.add(cube);
+    const glow = new THREE.PointLight(0xff3355, 60, 30); glow.position.set(0, -3, 4); s.add(glow);
+    const r = rng(2), bits = []; for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.3, .3, .3), std("#ffd0e0")); s.add(m);
+      bits.push({ m, a: r() * 6.28, d: 3 + r() * 5, y: (r() - .5) * 8, sp: .3 + r() }); }
+    sets.storm = s; anim.storm = (t) => { cube.rotation.set(t * .7, t * .9, t * .3);
+      const f = (t * 1.7) % 1; s.background.set(f < .05 || (f > .1 && f < .13) ? "#8a2a5a" : "#3a0f2a");
+      for (const b of bits) { const a = b.a + t * b.sp; b.m.position.set(Math.cos(a) * b.d, b.y, Math.sin(a) * b.d); b.m.rotation.set(t, t * 2, 0); } }; }
+  // donuts orbiting + one giant donut flying at the camera
+  function donut(r) { const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(1, .45, 20, 40), std("#d9954a")));
+    const ice = new THREE.Mesh(new THREE.TorusGeometry(1, .47, 20, 40), std("#ff7fb0", { roughness: .35 })); ice.scale.set(1, 1, .6); ice.position.z = .14; g.add(ice);
+    const cols = ["#ffffff", "#7fd6ff", "#f2c94c", "#7bd35a"];
+    for (let i = 0; i < 26; i++) { const a = r() * 6.28, d = .75 + r() * .5, sp = new THREE.Mesh(new THREE.BoxGeometry(.18, .05, .05), std(cols[i % 4]));
+      sp.position.set(Math.cos(a) * d, Math.sin(a) * d, .44); sp.rotation.z = r() * 3; g.add(sp); }
+    return g; }
+  { const s = stage("#ffe3a8"), r = rng(3), ds = [];
+    for (let i = 0; i < 9; i++) { const d = donut(r); s.add(d); ds.push({ d, a: i / 9 * 6.28, y: (r() - .5) * 6, sp: r() * 2 }); }
+    const big = donut(r); big.scale.setScalar(2.2); s.add(big);
+    sets.donuts = s; anim.donuts = (t) => { for (const o of ds) { const a = o.a + t * .6; o.d.position.set(Math.cos(a) * 5.5, o.y + Math.sin(t * 2 + o.sp) * .4, Math.sin(a) * 5.5 - 2);
+        o.d.rotation.set(.5 + t * .8, t * 1.2 + o.sp, 0); }
+      const k = ease((t - 8.2) / 2.1); big.visible = t > 8.2; big.position.set(1.5, .8, -10 + 16 * k); big.rotation.set(.3 + t * .4, t * .8, 0); }; }
+  // fruit carousel
+  { const s = stage("#bff0c9"), r = rng(4), fr = [];
+    const berry = () => { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.SphereGeometry(.8, 20, 16), std("#e8324a", { roughness: .4 })); b.scale.set(1, 1.25, 1); g.add(b);
+      const l = new THREE.Mesh(new THREE.ConeGeometry(.6, .4, 6), std("#3aa04a")); l.position.y = .95; l.rotation.x = Math.PI; g.add(l); return g; };
+    const orange = () => new THREE.Mesh(new THREE.SphereGeometry(.85, 20, 16), std("#ff9a2a", { roughness: .7 }));
+    const apple = () => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(.85, 20, 16), std("#d6303a", { roughness: .35 })));
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .5), std("#6b4a2b")); st.position.y = .95; g.add(st); return g; };
+    const makers = [berry, orange, apple];
+    for (let i = 0; i < 12; i++) { const f = makers[i % 3](); s.add(f); fr.push({ f, a: i / 12 * 6.28, y: (r() - .5) * 5, ph: r() * 6 }); }
+    sets.fruit = s; anim.fruit = (t) => { for (const o of fr) { const a = o.a + t * .5;
+      o.f.position.set(Math.cos(a) * 4.2, o.y + Math.sin(t * 2.4 + o.ph) * .5, Math.sin(a) * 4.2 - 1); o.f.rotation.set(Math.sin(t + o.ph) * .4, t + o.ph, 0); } }; }
+  // lightning bolts of energy
+  { const s = stage("#26358f"), r = rng(5), sh = new THREE.Shape();
+    [[0, 1.6], [.7, 1.6], [.25, .3], [.9, .3], [-.4, -1.8], [0, -.3], [-.6, -.3]].forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: .25, bevelEnabled: true, bevelSize: .05, bevelThickness: .05 }), mat = std("#ffd43b", { emissive: "#b88a00", emissiveIntensity: .5 }), bs = [];
+    for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(geo, mat); s.add(m); bs.push({ m, x: (r() - .5) * 14, y: (r() - .5) * 18, z0: r() * 40, sp: 6 + r() * 6, ph: r() * 6 }); }
+    sets.bolts = s; anim.bolts = (t) => { for (const b of bs) { b.m.position.set(b.x, b.y, -30 + ((b.z0 + t * b.sp) % 40)); b.m.rotation.set(0, t * 2 + b.ph, Math.sin(t + b.ph) * .4); } }; }
+  // a shiny tooth with sparkles
+  { const s = stage("#a8e6ff"), tooth = new THREE.Group(), white = std("#fbfbff", { roughness: .25 });
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(1.5, 32, 24), white); crown.scale.set(1.15, .85, 1); tooth.add(crown);
+    for (const x of [-.6, .6]) { const root = new THREE.Mesh(new THREE.ConeGeometry(.55, 2.2, 20), white); root.position.set(x, -1.6, 0); root.rotation.x = Math.PI; root.rotation.z = x * .25; tooth.add(root); }
+    for (const x of [-.55, .55]) { const bump = new THREE.Mesh(new THREE.SphereGeometry(.75, 20, 16), white); bump.position.set(x, .75, 0); tooth.add(bump); }
+    s.add(tooth); const r = rng(6), sp = [];
+    for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.OctahedronGeometry(.18), new THREE.MeshBasicMaterial({ color: "#ffffff" })); s.add(m); sp.push({ m, a: r() * 6.28, d: 2.4 + r() * 1.5, y: (r() - .5) * 4, ph: r() * 6 }); }
+    sets.tooth = s; anim.tooth = (t) => { tooth.rotation.set(.15, t * .8, Math.sin(t) * .1); tooth.position.y = .4 + Math.sin(t * 1.6) * .2;
+      for (const o of sp) { const a = o.a + t * .9; o.m.position.set(Math.cos(a) * o.d, o.y, Math.sin(a) * o.d); o.m.scale.setScalar(.6 + .6 * Math.abs(Math.sin(t * 3 + o.ph))); o.m.rotation.y = t * 3; } }; }
+  // day 30 celebration: gold rings and confetti
+  { const s = stage("#ffd9a0"), rings = [], conf = [], r = rng(7), cols = ["#ff7fb0", "#7fd6ff", "#7bd35a", "#ffffff", "#c0392b"];
+    for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(2.2 + i * 1.1, .14, 12, 80), std("#e8b030", { metalness: .7, roughness: .35 })); s.add(m); rings.push(m); }
+    for (let i = 0; i < 90; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.22, .12), new THREE.MeshBasicMaterial({ color: cols[i % 5], side: THREE.DoubleSide })); s.add(m);
+      conf.push({ m, x: (r() - .5) * 16, z: (r() - .5) * 10, y0: r() * 20, v: 1.2 + r() * 1.5, ph: r() * 6 }); }
+    sets.gold = s; anim.gold = (t) => { rings.forEach((m, i) => m.rotation.set(t * (.4 + i * .2), t * (.3 - i * .25), 0));
+      for (const c of conf) { c.m.position.set(c.x + Math.sin(t * 2 + c.ph) * .3, 10 - ((c.y0 + t * c.v) % 20), c.z); c.m.rotation.set(t * 3 + c.ph, t * 2, 0); } }; }
+
+  const cam = new THREE.PerspectiveCamera(50, W / H, .05, 300), V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+  function renderAt(t) {
+    const sh = SHOTS.find((s) => t < s[1]) || SHOTS[SHOTS.length - 1], k = ease((t - sh[0]) / (sh[1] - sh[0]));
+    cam.position.copy(V(sh[3]).lerp(V(sh[4]), k)); cam.up.set(0, 1, 0); cam.lookAt(V(sh[5])); cam.rotateZ(sh[6] + (sh[7] - sh[6]) * k);
+    anim[sh[2]](t); renderer.render(sets[sh[2]], cam);
+  }
+  window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+  renderAt(0);
+  const tl = gsap.timeline({ paused: true }); tl.set({}, {}, 35.0); window.__timelines["world"] = tl;
+})();
+</script>
+</template>

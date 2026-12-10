@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black"; }
+    #root svg { position: absolute; inset: 0; }
+
+    .badge { position: absolute; left: 0; width: 1080px; top: 470px; text-align: center; font-size: 132px; color: #ffd43b; opacity: 0;
+      -webkit-text-stroke: 16px #1a1420; paint-order: stroke fill; transform-origin: 50% 50%; }
+    .card { position: absolute; background: #fffaf0; border-radius: 34px; box-shadow: 0 18px 0 rgba(26,20,32,.35); color: #1a1420; }    #s14-lbl { left: 340px; top: 1010px; width: 400px; padding: 12px 0; text-align: center; font-size: 46px; color: #a8323a; }
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<g id="s14-cam" data-tx="540" data-ty="960" data-a="0" data-sx="1" data-sy="1" transform="translate(540 960) rotate(0) scale(1 1)"><g transform="translate(-540 -960)">
+
+<g id="s14-liver" data-tx="540" data-ty="820" data-a="0" data-sx="0.2" data-sy="0.2" transform="translate(540.00 820.00) rotate(0.00) scale(0.200 0.200)"><path d="M-260 -40 Q-250 -150 -60 -150 Q170 -160 250 -90 Q300 -40 220 20 Q80 120 -120 140 Q-260 140 -260 -40 Z" fill="#a8323a" stroke="#6e1f25" stroke-width="10"/><ellipse cx="-80" cy="-30" rx="18" ry="24" fill="#1a1420"/><ellipse cx="40" cy="-30" rx="18" ry="24" fill="#1a1420"/><circle cx="-74" cy="-38" r="6" fill="#fff"/><circle cx="46" cy="-38" r="6" fill="#fff"/><path id="s14-sad" d="M-60 50 Q-20 20 20 50" fill="none" stroke="#1a1420" stroke-width="10" stroke-linecap="round"/><path id="s14-happy" d="M-70 30 Q-20 80 30 30" fill="none" stroke="#1a1420" stroke-width="10" stroke-linecap="round" opacity="0"/><g id="s14-f0" data-tx="-190" data-ty="-60" data-a="0" data-sx="1" data-sy="1" transform="translate(-190.00 -60.00) rotate(0.00) scale(1.000 1.000)"><circle r="34" fill="#ffe08a" stroke="#d6a93a" stroke-width="6"/><circle cx="-10" cy="-10" r="9" fill="#fff6cf"/></g><g id="s14-f1" data-tx="170" data-ty="-70" data-a="0" data-sx="1" data-sy="1" transform="translate(170.00 -70.00) rotate(0.00) scale(1.000 1.000)"><circle r="34" fill="#ffe08a" stroke="#d6a93a" stroke-width="6"/><circle cx="-10" cy="-10" r="9" fill="#fff6cf"/></g><g id="s14-f2" data-tx="-150" data-ty="70" data-a="0" data-sx="1" data-sy="1" transform="translate(-150.00 70.00) rotate(0.00) scale(1.000 1.000)"><circle r="34" fill="#ffe08a" stroke="#d6a93a" stroke-width="6"/><circle cx="-10" cy="-10" r="9" fill="#fff6cf"/></g><g id="s14-f3" data-tx="120" data-ty="60" data-a="0" data-sx="1" data-sy="1" transform="translate(120.00 60.00) rotate(0.00) scale(1.000 1.000)"><circle r="34" fill="#ffe08a" stroke="#d6a93a" stroke-width="6"/><circle cx="-10" cy="-10" r="9" fill="#fff6cf"/></g><g id="s14-f4" data-tx="-10" data-ty="-120" data-a="0" data-sx="1" data-sy="1" transform="translate(-10.00 -120.00) rotate(0.00) scale(1.000 1.000)"><circle r="34" fill="#ffe08a" stroke="#d6a93a" stroke-width="6"/><circle cx="-10" cy="-10" r="9" fill="#fff6cf"/></g><g id="s14-f5" data-tx="210" data-ty="0" data-a="0" data-sx="1" data-sy="1" transform="translate(210.00 0.00) rotate(0.00) scale(1.000 1.000)"><circle r="34" fill="#ffe08a" stroke="#d6a93a" stroke-width="6"/><circle cx="-10" cy="-10" r="9" fill="#fff6cf"/></g></g></g></g>
+    </svg>
+    <div class="card" id="s14-lbl">LIVER</div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = {};
+      const st = (id) => {
+        if (!S[id]) { const el = document.getElementById(id), d = el.dataset;
+          S[id] = { el, tx: +d.tx, ty: +d.ty, a: +d.a, sx: +d.sx, sy: +d.sy }; }
+        return S[id];
+      };
+      const tf = (s) => `translate(${s.tx} ${s.ty}) rotate(${s.a}) scale(${s.sx} ${s.sy})`;
+      // rig joint: tween the SVG transform attribute from its last state
+      function P(id, at, dur, props, ease) {
+        const s = st(id), from = tf(s); Object.assign(s, props);
+        tl.fromTo(s.el, { attr: { transform: from } }, { attr: { transform: tf(s) }, duration: dur, ease, immediateRender: false }, at);
+      }
+      function O(sel, at, dur, a, b) {
+        tl.fromTo(sel, { opacity: a }, { opacity: b, duration: dur, ease: "none", immediateRender: false }, at);
+      }
+
+P("s14-liver",0.000,0.350,{sx:1.25,sy:1.25},"back.out(2)");
+P("s14-cam",0.000,1.950,{sx:1.07,sy:1.07},"none");
+P("s14-f0",0.550,0.160,{sx:1.4,sy:1.4},"power2.out");
+P("s14-f0",0.710,0.100,{sx:0,sy:0},"power2.in");
+P("s14-f1",0.720,0.160,{sx:1.4,sy:1.4},"power2.out");
+P("s14-f1",0.880,0.100,{sx:0,sy:0},"power2.in");
+P("s14-f2",0.890,0.160,{sx:1.4,sy:1.4},"power2.out");
+P("s14-f2",1.050,0.100,{sx:0,sy:0},"power2.in");
+P("s14-f3",1.060,0.160,{sx:1.4,sy:1.4},"power2.out");
+P("s14-f3",1.220,0.100,{sx:0,sy:0},"power2.in");
+P("s14-f4",1.230,0.160,{sx:1.4,sy:1.4},"power2.out");
+P("s14-f4",1.390,0.100,{sx:0,sy:0},"power2.in");
+P("s14-f5",1.400,0.160,{sx:1.4,sy:1.4},"power2.out");
+O("#s14-sad",1.550,0.080,1,0);
+O("#s14-happy",1.550,0.080,0,1);
+P("s14-liver",1.550,0.300,{sx:1.32,sy:1.18},"back.out(3)");
+P("s14-f5",1.560,0.100,{sx:0,sy:0},"power2.in");
+      tl.set({}, {}, 1.95);
+      window.__timelines["s14"] = tl;
+    })();
+  </script>
+</template>

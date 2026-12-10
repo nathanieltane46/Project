@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black"; }
+    #root svg { position: absolute; inset: 0; }
+
+    .badge { position: absolute; left: 0; width: 1080px; top: 470px; text-align: center; font-size: 132px; color: #ffd43b; opacity: 0;
+      -webkit-text-stroke: 16px #1a1420; paint-order: stroke fill; transform-origin: 50% 50%; }
+    .card { position: absolute; background: #fffaf0; border-radius: 34px; box-shadow: 0 18px 0 rgba(26,20,32,.35); color: #1a1420; }
+    #s8-chart { left: 120px; top: 560px; width: 840px; height: 500px; opacity: 0; }
+    #s8-chart svg { position: absolute; inset: 0; }
+    .lg { position: absolute; font-family: "Nunito"; font-weight: 900; font-size: 30px; letter-spacing: .06em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+<g id="s8-cam" data-tx="540" data-ty="960" data-a="0" data-sx="1" data-sy="1" transform="translate(540 960) rotate(0) scale(1 1)"><g transform="translate(-540 -960)">
+
+</g></g>
+    </svg>
+    <div class="badge" id="s8-badge">WEEK 2</div>
+    <div class="card" id="s8-chart"><svg width="840" height="500" viewBox="0 0 840 500"><path d="M40 40 V440 H810" fill="none" stroke="#c9bfae" stroke-width="6"/><path id="s8-red" d="M40 300 L120 120 L170 380 L250 100 L300 400 L380 130 L430 390 L520 110 L570 400 L650 140 L700 380 L800 150" pathLength="1" fill="none" stroke="#e8324a" stroke-width="12" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/><path id="s8-green" d="M40 250 C200 236 320 230 420 236 S640 226 800 230" pathLength="1" fill="none" stroke="#2fae5a" stroke-width="14" stroke-linecap="butt" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="lg" id="s8-l1" style="left:60px;top:450px;color:#e8324a">WITH SUGAR: SPIKE, CRASH</div><div class="lg" id="s8-l2" style="left:470px;top:180px;color:#2fae5a">NO SUGAR: STEADY</div></div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = {};
+      const st = (id) => {
+        if (!S[id]) { const el = document.getElementById(id), d = el.dataset;
+          S[id] = { el, tx: +d.tx, ty: +d.ty, a: +d.a, sx: +d.sx, sy: +d.sy }; }
+        return S[id];
+      };
+      const tf = (s) => `translate(${s.tx} ${s.ty}) rotate(${s.a}) scale(${s.sx} ${s.sy})`;
+      // rig joint: tween the SVG transform attribute from its last state
+      function P(id, at, dur, props, ease) {
+        const s = st(id), from = tf(s); Object.assign(s, props);
+        tl.fromTo(s.el, { attr: { transform: from } }, { attr: { transform: tf(s) }, duration: dur, ease, immediateRender: false }, at);
+      }
+      function O(sel, at, dur, a, b) {
+        tl.fromTo(sel, { opacity: a }, { opacity: b, duration: dur, ease: "none", immediateRender: false }, at);
+      }
+
+tl.fromTo("#s8-badge",{opacity:0,scale:2.6,rotation:-12},{opacity:1,scale:1,rotation:-4,duration:.22,ease:"back.out(2.2)",immediateRender:false},0.000);tl.to("#s8-badge",{y:-150,scale:.55,duration:.35,ease:"power3.inOut"},0.850);
+P("s8-cam",0.000,2.150,{sx:1.04,sy:1.04},"none");
+tl.fromTo("#s8-chart",{opacity:0,y:80},{opacity:1,y:0,duration:.3,ease:"back.out(1.6)",immediateRender:false},.3);tl.fromTo("#s8-red",{attr:{"stroke-dashoffset":1}},{attr:{"stroke-dashoffset":0},duration:.7,ease:"none",immediateRender:false},.45);tl.fromTo("#s8-l1",{opacity:0},{opacity:1,duration:.2,immediateRender:false},.7);tl.to("#s8-red",{opacity:.3,duration:.2},1.15);tl.fromTo("#s8-green",{attr:{"stroke-dashoffset":1}},{attr:{"stroke-dashoffset":0},duration:.45,ease:"power1.out",immediateRender:false},1.15);tl.fromTo("#s8-l2",{opacity:0},{opacity:1,duration:.2,immediateRender:false},1.3);
+      tl.set({}, {}, 2.15);
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>
