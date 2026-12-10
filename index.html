@@ -14,90 +14,106 @@
    PICTURE the two real tees, hung side by side like a rail
    COLOUR washed black, bone, saffron
    TYPE   Mukta 800 for Devanagari, Anton for the shout, Hind for text
-   LAYOUT laptop: copy + form left, tees right; phone: title, tees, form */
+   LAYOUT laptop: intro + signup left, tees right; phone: intro, signup, tees */
 :root{--bg:#1c1b19;--ink:#ece4d6;--dim:#b9b0a1;--saffron:#e08a2c;--line:#3a3733}
 *{box-sizing:border-box;min-width:0}
 html{color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip;caret-color:var(--saffron)}
+::selection{background:var(--saffron);color:#1c1b19}
+p{text-wrap:pretty}
 img{max-width:100%;display:block}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-header{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
-.logo{font:800 26px/1 Mukta,sans-serif;text-decoration:none}
-.logo span{font:600 14px/1 Hind,sans-serif;margin-left:10px;color:var(--dim)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(16px,4vw,56px) clamp(40px,6vw,88px)}
-.dev{font:800 clamp(64px,10vw,128px)/.9 Mukta,sans-serif;margin:0;color:var(--ink)}
-h1{font:400 clamp(40px,5.4vw,68px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:14px 0 18px;text-wrap:balance}
+header{padding-block:22px}
+.logo{font:700 15px/1 Hind,sans-serif;color:var(--dim)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"intro rail" "signup rail";column-gap:clamp(28px,5vw,72px);align-items:start;padding-block:clamp(8px,3vw,40px) clamp(40px,6vw,88px)}
+.intro{grid-area:intro;align-self:end}
+.signup{grid-area:signup}
+.rail{grid-area:rail;align-self:center}
+.dev{font:800 clamp(56px,9vw,120px)/.9 Mukta,sans-serif;margin:0}
+h1{font:400 clamp(38px,5vw,64px)/1 Anton,sans-serif;text-transform:uppercase;margin:12px 0 16px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--saffron)}
-.lede{color:var(--dim);max-width:34em;margin:0 0 28px}
-.signup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;border-top:1px solid var(--line);padding-top:26px}
-form{display:flex;flex-direction:column;gap:10px}
+.lede{color:var(--dim);max-width:34em;margin:0 0 24px}
+.signup{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:18px}
+.deal{display:flex;gap:16px;align-items:center}
+.pct{flex:none;font:400 64px/.9 Anton,sans-serif;color:var(--saffron);white-space:nowrap}
+.deal p{margin:0;font-size:15px;line-height:1.4}
+.deal strong{display:block;font-size:17px}
+form{display:flex;flex-direction:column;gap:8px}
 label{font-weight:600;font-size:15px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-input[type=email]{flex:1 1 14em;font:inherit;font-size:16px;min-height:50px;padding:0 16px;background:#141311;color:var(--ink);border:1.5px solid #5a554e;border-radius:4px}
+input[type=email]{flex:1 1 14em;font:inherit;font-size:16px;min-height:52px;padding:0 16px;background:#141311;color:var(--ink);border:1.5px solid #807a70;border-radius:4px}
+input[type=email]::placeholder{color:#958d80}
 input[type=email]:focus-visible{outline:2px solid var(--saffron);outline-offset:2px;border-color:var(--saffron)}
-button{flex:0 0 auto;font:700 16px/1 Hind,sans-serif;min-height:50px;padding:0 22px;background:var(--saffron);color:#1c1b19;border:0;border-radius:4px;cursor:pointer}
+button{flex:0 0 auto;font:700 17px/1 Hind,sans-serif;min-height:52px;padding:0 24px;background:var(--saffron);color:#1c1b19;border:0;border-radius:4px;cursor:pointer}
 button:hover{background:#ef9c42}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 button:disabled{opacity:.6;cursor:wait}
-.msg{min-height:1.5em;font-size:15px;margin:0}
-.msg.ok{color:#9fd49a}.msg.err{color:#ff9b85}
+.msg{min-height:1.5em;font-size:15px;margin:0;color:#ff9b85}
+.fine{font-size:14px;color:var(--dim);margin:0}
 .hp{position:absolute;left:-9999px}
-.deal{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.pct{flex:none;font:400 64px/.9 Anton,Impact,sans-serif;color:var(--saffron);white-space:nowrap}
-.deal p{margin:0;font-size:15px;line-height:1.4}
-.deal strong{display:block;font-size:17px}
-.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.done{border:1.5px solid var(--saffron);border-radius:6px;padding:20px 22px}
+.done h2{font:400 30px/1.05 Anton,sans-serif;text-transform:uppercase;margin:0 0 8px}
+.done p{margin:0 0 12px}
+.done b{overflow-wrap:anywhere}
+.link{background:none;color:var(--ink);min-height:44px;padding:0;font:600 15px/1 Hind,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.link:hover{background:none;color:var(--saffron)}
+[hidden]{display:none!important}
+.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .rail figure{margin:0}
 .rail img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
-.rail figcaption{font-size:14px;color:var(--dim);margin-top:8px}
-.rail figure:nth-child(2){margin-top:48px}
+.rail figcaption{font-size:15px;line-height:1.35;color:var(--dim);margin-top:10px}
+.rail figcaption b{display:block;color:var(--ink);font-weight:600}
+.rail figure:nth-child(2){margin-top:56px}
 .how{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:44px}
-.how h2{font:400 26px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 6px}
+.how h2{font:400 26px/1.1 Anton,sans-serif;text-transform:uppercase;margin:0 0 6px}
 .how p{margin:0;color:var(--dim)}
-footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.rail{order:-1}.copy{display:contents}.dev,h1,.lede{order:-2}.rail{order:-1}.signup{order:0}}
-@media(max-width:600px){.signup{grid-template-columns:minmax(0,1fr)}.deal{order:-1}.how{grid-template-columns:minmax(0,1fr);gap:20px}.rail figure:nth-child(2){margin-top:24px}}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--dim)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "signup" "rail";row-gap:28px}}
+@media(max-width:600px){.lede{margin-bottom:16px}.how{grid-template-columns:minmax(0,1fr);gap:20px}.rail{gap:12px}.rail figure:nth-child(2){margin-top:28px}.rail figcaption{font-size:14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <a class="logo" href="#">संस्कारी<span>Sanskari Club</span></a>
-  </header>
+  <header><span class="logo">Sanskari Club</span></header>
 
   <main class="hero">
-    <div class="copy">
+    <div class="intro">
       <p class="dev" lang="hi">संस्कारी</p>
       <h1>Tees for the <em>mostly</em> well-raised.</h1>
       <p class="lede">Heavyweight cotton tees with jokes every desi family will recognise, from the five-minute puja that took two hours to the cousins who were "raised right". The first drop is nearly ready.</p>
+    </div>
 
-      <div class="signup">
-        <form id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="waitlist">
-          <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <label for="email">Email address</label>
-          <div class="row">
-            <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-            <button id="join" type="submit">Join the waitlist</button>
-          </div>
-          <p class="msg" id="msg" role="status" aria-live="polite"></p>
-        </form>
-        <div class="deal">
-          <span class="pct">15%</span>
-          <p><strong>off your first order</strong>Join the waitlist and we'll email you a 15% discount code when the first drop goes live.</p>
+    <div class="signup">
+      <div class="deal">
+        <span class="pct">15%</span>
+        <p><strong>off your first order</strong>Join the waitlist and we'll email you a 15% discount code when the first drop goes live.</p>
+      </div>
+      <form id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="waitlist">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label for="email">Email address</label>
+        <div class="row">
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="msg">
+          <button id="join" type="submit">Join the waitlist</button>
         </div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <p class="fine">No spam. Unsubscribe any time.</p>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1">
+        <h2>You're on the list.</h2>
+        <p>Your 15% code goes to <b id="who"></b> on launch day. Mummy would approve.</p>
+        <button class="link" id="change" type="button">Wrong email? Change it</button>
       </div>
     </div>
 
     <div class="rail">
       <figure>
         <img src="img/sanskari-tee.jpg" alt="Black tee with संस्कारी, Sanskari Club and 'Raised right. Mostly.' printed in bone with an orange lotus" width="1024" height="1024">
-        <figcaption>Sanskari Club, washed black</figcaption>
+        <figcaption><b>Raised right. Mostly.</b>Sanskari Club tee, washed black</figcaption>
       </figure>
       <figure>
         <img src="img/puja-tee.jpg" alt="Off-white tee reading '5 Minute Puja (it was 2 hours)' with a diya illustration" width="1024" height="1024">
-        <figcaption>5 Minute Puja, bone</figcaption>
+        <figcaption><b>5 minute puja (it was 2 hours)</b>Puja tee, bone</figcaption>
       </figure>
     </div>
   </main>
@@ -108,21 +124,25 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
     <div><h2>Save 15%</h2><p>Your discount code arrives by email on launch day.</p></div>
   </section>
 
-  <footer>
-    <span>© 2026 Sanskari Club</span>
-    <span>No spam. Unsubscribe any time.</span>
-  </footer>
+  <footer>© 2026 Sanskari Club</footer>
 </div>
 <script>
 {
   const form = document.getElementById('waitlist');
+  const email = document.getElementById('email');
   const msg = document.getElementById('msg');
   const btn = document.getElementById('join');
+  const done = document.getElementById('done');
+  // type=email allows "bob@example"; a code sent there is lost, so require a dot in the domain
+  const valid = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const fail = (text) => { msg.textContent = text; email.setAttribute('aria-invalid', 'true'); email.focus(); };
+  email.addEventListener('input', () => { email.removeAttribute('aria-invalid'); msg.textContent = ''; });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    const v = email.value.trim();
+    if (!v) return fail('Enter your email to join.');
+    if (!valid(v)) return fail('That email looks incomplete. Check it, for example name@gmail.com.');
     btn.disabled = true;
-    msg.className = 'msg';
     msg.textContent = 'Adding you…';
     try {
       // Netlify Forms takes a urlencoded POST to any page of the site
@@ -132,15 +152,21 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
         body: new URLSearchParams(new FormData(form)).toString()
       });
       if (!r.ok) throw new Error(r.status);
-      form.reset();
-      msg.className = 'msg ok';
-      msg.textContent = "You're on the list. Watch your inbox for your 15% code at launch.";
+      msg.textContent = '';
+      document.getElementById('who').textContent = v;
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
     } catch {
-      msg.className = 'msg err';
-      msg.textContent = "That didn't go through. Please try again in a moment.";
+      fail("That didn't go through. Your email is still here, so tap Join again in a moment.");
     } finally {
       btn.disabled = false;
     }
+  });
+  document.getElementById('change').addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    email.select();
   });
 }
 </script>
