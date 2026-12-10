@@ -1,0 +1,3650 @@
+{
+ "version": 1,
+ "style": "B3",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "voice": {
+  "path": "audio/narration.wav",
+  "lead": 0.0,
+  "tail": 1.0
+ },
+ "reference_review": {
+  "author_id": "claude-whatif-moon",
+  "capability": {
+   "mode": "sample_target",
+   "environment": "Cloud container, local canvas renderer, ffmpeg; frames inspected as still images, no live audio playback.",
+   "limitations": []
+  }
+ },
+ "television": {
+  "enabled": true,
+  "intensity": 0.45
+ },
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 0.52,
+   "text": "Tonight,"
+  },
+  {
+   "start": 0.54,
+   "end": 2.3,
+   "text": "the Moon vanishes."
+  },
+  {
+   "start": 2.32,
+   "end": 3.5,
+   "text": "No explosion."
+  },
+  {
+   "start": 3.52,
+   "end": 4.52,
+   "text": "No warning."
+  },
+  {
+   "start": 4.54,
+   "end": 6.3,
+   "text": "Just a darker sky."
+  },
+  {
+   "start": 6.32,
+   "end": 7.19,
+   "text": "By morning,"
+  },
+  {
+   "start": 7.21,
+   "end": 8.64,
+   "text": "the sea is wrong."
+  },
+  {
+   "start": 8.66,
+   "end": 9.88,
+   "text": "The Moon drives"
+  },
+  {
+   "start": 9.9,
+   "end": 11.06,
+   "text": "most of our tides."
+  },
+  {
+   "start": 11.08,
+   "end": 12.31,
+   "text": "Without it, they shrink"
+  },
+  {
+   "start": 12.33,
+   "end": 13.88,
+   "text": "to less than half."
+  },
+  {
+   "start": 13.9,
+   "end": 15.1,
+   "text": "Corals that spawn"
+  },
+  {
+   "start": 15.11,
+   "end": 15.93,
+   "text": "by moonlight"
+  },
+  {
+   "start": 15.95,
+   "end": 17.41,
+   "text": "lose their signal."
+  },
+  {
+   "start": 17.43,
+   "end": 19.23,
+   "text": "And over millions of years,"
+  },
+  {
+   "start": 19.25,
+   "end": 20.89,
+   "text": "Earth's tilt could wander,"
+  },
+  {
+   "start": 20.91,
+   "end": 21.93,
+   "text": "dragging the seasons"
+  },
+  {
+   "start": 21.95,
+   "end": 22.8,
+   "text": "with it."
+  },
+  {
+   "start": 22.82,
+   "end": 23.63,
+   "text": "So tonight,"
+  },
+  {
+   "start": 23.65,
+   "end": 24.58,
+   "text": "look up."
+  },
+  {
+   "start": 24.6,
+   "end": 25.54,
+   "text": "That small light"
+  },
+  {
+   "start": 25.56,
+   "end": 27.9,
+   "text": "is holding a lot together."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 2.32,
+   "layers": [
+    {
+     "id": "s1-room",
+     "type": "group",
+     "x": 0,
+     "y": 0,
+     "children": [
+      {
+       "id": "s1-window",
+       "type": "rect",
+       "x": 140,
+       "y": 240,
+       "w": 700,
+       "h": 760,
+       "fill": "#151a20",
+       "radius": 10,
+       "stroke": "#5c6268",
+       "lineWidth": 10
+      },
+      {
+       "id": "s1-bars",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         490,
+         240
+        ],
+        [
+         "L",
+         490,
+         1000
+        ],
+        [
+         "M",
+         140,
+         620
+        ],
+        [
+         "L",
+         840,
+         620
+        ]
+       ],
+       "stroke": "#5c6268",
+       "lineWidth": 10,
+       "fill": "none"
+      },
+      {
+       "id": "s1-floor",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         100,
+         1640
+        ],
+        [
+         "L",
+         1110,
+         1640
+        ]
+       ],
+       "stroke": "#5c6268",
+       "lineWidth": 6,
+       "fill": "none"
+      }
+     ]
+    },
+    {
+     "id": "s1-moon",
+     "type": "group",
+     "x": 300,
+     "y": 380,
+     "children": [
+      {
+       "id": "s1-moon-disc",
+       "type": "ellipse",
+       "x": 0,
+       "y": 0,
+       "w": 220,
+       "h": 220,
+       "fill": "#e9eaea"
+      },
+      {
+       "id": "s1-moon-crater-a",
+       "type": "ellipse",
+       "x": 48.0,
+       "y": 58.0,
+       "w": 54.0,
+       "h": 44.0,
+       "fill": "#b9bcbf",
+       "keys": [
+        {
+         "t": 0.58,
+         "alpha": 1
+        },
+        {
+         "t": 0.74,
+         "alpha": 0
+        }
+       ]
+      },
+      {
+       "id": "s1-moon-crater-b",
+       "type": "ellipse",
+       "x": 128.0,
+       "y": 128.0,
+       "w": 40.0,
+       "h": 34.0,
+       "fill": "#b9bcbf",
+       "keys": [
+        {
+         "t": 0.58,
+         "alpha": 1
+        },
+        {
+         "t": 0.74,
+         "alpha": 0
+        }
+       ]
+      },
+      {
+       "id": "s1-moon-crater-c",
+       "type": "ellipse",
+       "x": 140.0,
+       "y": 52.0,
+       "w": 26.0,
+       "h": 22.0,
+       "fill": "#c8cbce",
+       "keys": [
+        {
+         "t": 0.58,
+         "alpha": 1
+        },
+        {
+         "t": 0.74,
+         "alpha": 0
+        }
+       ]
+      }
+     ],
+     "pivotX": 110.0,
+     "pivotY": 110.0,
+     "to": 1.12,
+     "motion": {
+      "role": "prop",
+      "reason": "The Moon collapses to a thin line and blinks out, like a TV switching off."
+     },
+     "keys": [
+      {
+       "t": 0,
+       "scaleY": 1,
+       "scaleX": 1,
+       "alpha": 1
+      },
+      {
+       "t": 0.58,
+       "scaleY": 1,
+       "scaleX": 1
+      },
+      {
+       "t": 0.86,
+       "scaleY": 0.05,
+       "scaleX": 1.25
+      },
+      {
+       "t": 1.06,
+       "scaleY": 0.05,
+       "scaleX": 0.06
+      }
+     ]
+    },
+    {
+     "id": "s1-p",
+     "type": "group",
+     "x": 900,
+     "y": 1630,
+     "children": [
+      {
+       "id": "s1-p-legs",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -34,
+         0
+        ],
+        [
+         "L",
+         -24,
+         -190
+        ],
+        [
+         "M",
+         34,
+         0
+        ],
+        [
+         "L",
+         24,
+         -190
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 40,
+       "fill": "none"
+      },
+      {
+       "id": "s1-p-torso",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         0,
+         -200
+        ],
+        [
+         "L",
+         0,
+         -360
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 78,
+       "fill": "none"
+      },
+      {
+       "id": "s1-p-arm-l",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -44,
+         -350
+        ],
+        [
+         "L",
+         -72,
+         -215
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 30,
+       "fill": "none"
+      },
+      {
+       "id": "s1-p-arm-r",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         44,
+         -350
+        ],
+        [
+         "L",
+         72,
+         -215
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 30,
+       "fill": "none"
+      },
+      {
+       "id": "s1-p-head",
+       "type": "group",
+       "x": 0,
+       "y": -400,
+       "children": [
+        {
+         "id": "s1-p-skull",
+         "type": "ellipse",
+         "x": -54,
+         "y": -112,
+         "w": 108,
+         "h": 108,
+         "fill": "#e9eaea"
+        }
+       ],
+       "pivotX": 0,
+       "pivotY": 0,
+       "motion": {
+        "role": "actor",
+        "reason": "The watcher's head tips toward the window as the light goes out."
+       },
+       "keys": [
+        {
+         "t": 1.2,
+         "angle": 0
+        },
+        {
+         "t": 1.8,
+         "angle": -0.32
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s1-tag",
+     "type": "group",
+     "x": 780,
+     "y": 250,
+     "children": [
+      {
+       "id": "s1-tag-box",
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 84,
+       "fill": "#e0463c",
+       "radius": 8
+      },
+      {
+       "id": "s1-tag-text",
+       "type": "text",
+       "x": 26,
+       "y": 16,
+       "text": "WHAT IF?",
+       "size": 52,
+       "color": "#ffffff",
+       "w": 280,
+       "bold": true
+      }
+     ]
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "s1-off",
+      "cue_index": 1,
+      "kind": "signal_state",
+      "layer_ids": [
+       "s1-moon"
+      ],
+      "start": 0.58,
+      "end": 1.2,
+      "before": "A full bright Moon sits in the night window.",
+      "after": "The Moon has collapsed to a line, then a dot, then nothing.",
+      "purpose": "Shows the Moon vanishing instantly, the premise of the video."
+     },
+     {
+      "id": "s1-look",
+      "cue_index": 1,
+      "kind": "action",
+      "layer_ids": [
+       "s1-p-head"
+      ],
+      "start": 1.2,
+      "end": 1.8,
+      "before": "The watcher faces forward.",
+      "after": "The watcher has turned toward the empty window.",
+      "purpose": "A human reaction makes the disappearance feel real."
+     }
+    ],
+    "graphics": []
+   },
+   "portrait": {
+    "intent": "Tall night room: the Moon high in the window, the watcher full-body on the right, hook tag top right.",
+    "background_ids": [
+     "s1-room"
+    ],
+    "regions": [
+     {
+      "id": "moon",
+      "role": "prop",
+      "layer_ids": [
+       "s1-moon"
+      ],
+      "region": {
+       "x": 240,
+       "y": 350,
+       "w": 340,
+       "h": 280
+      },
+      "intent": "The Moon switching off is the hook."
+     },
+     {
+      "id": "watcher",
+      "role": "actor",
+      "layer_ids": [
+       "s1-p"
+      ],
+      "region": {
+       "x": 790,
+       "y": 1085,
+       "w": 220,
+       "h": 575
+      },
+      "intent": "The person reacting to the missing Moon."
+     },
+     {
+      "id": "tag",
+      "role": "information",
+      "layer_ids": [
+       "s1-tag"
+      ],
+      "region": {
+       "x": 770,
+       "y": 240,
+       "w": 320,
+       "h": 104
+      },
+      "intent": "The WHAT IF label frames the premise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "start": 2.32,
+   "end": 6.32,
+   "layers": [
+    {
+     "id": "s2-glow",
+     "type": "rect",
+     "x": 110,
+     "y": 690,
+     "w": 980,
+     "h": 330,
+     "fill": "#2e3844",
+     "radius": 10,
+     "keys": [
+      {
+       "t": 2.25,
+       "alpha": 1
+      },
+      {
+       "t": 3.4,
+       "alpha": 0.3
+      }
+     ]
+    },
+    {
+     "id": "s2-boom",
+     "type": "group",
+     "x": 150,
+     "y": 280,
+     "children": [
+      {
+       "id": "s2-boom-star",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         130,
+         0
+        ],
+        [
+         "L",
+         160,
+         85
+        ],
+        [
+         "L",
+         255,
+         60
+        ],
+        [
+         "L",
+         190,
+         130
+        ],
+        [
+         "L",
+         260,
+         200
+        ],
+        [
+         "L",
+         165,
+         185
+        ],
+        [
+         "L",
+         130,
+         260
+        ],
+        [
+         "L",
+         100,
+         185
+        ],
+        [
+         "L",
+         5,
+         200
+        ],
+        [
+         "L",
+         70,
+         130
+        ],
+        [
+         "L",
+         5,
+         60
+        ],
+        [
+         "L",
+         100,
+         85
+        ],
+        [
+         "Z"
+        ]
+       ],
+       "stroke": "none",
+       "lineWidth": 1,
+       "fill": "#e9eaea"
+      }
+     ],
+     "pivotX": 130,
+     "pivotY": 130,
+     "motion": {
+      "role": "prop",
+      "reason": "The explosion option shrinks as it is ruled out."
+     },
+     "keys": [
+      {
+       "t": 0.1,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 0.9,
+       "scaleX": 0.78,
+       "scaleY": 0.78
+      }
+     ]
+    },
+    {
+     "id": "s2-boom-x",
+     "type": "line",
+     "x": 110,
+     "y": 250,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       340,
+       320
+      ]
+     ],
+     "lineWidth": 16,
+     "color": "#e0463c",
+     "keys": [
+      {
+       "t": 0.1,
+       "progress": 0
+      },
+      {
+       "t": 0.7,
+       "progress": 1
+      }
+     ]
+    },
+    {
+     "id": "s2-warn",
+     "type": "group",
+     "x": 740,
+     "y": 290,
+     "children": [
+      {
+       "id": "s2-warn-tri",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         130,
+         0
+        ],
+        [
+         "L",
+         260,
+         230
+        ],
+        [
+         "L",
+         0,
+         230
+        ],
+        [
+         "Z"
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 22,
+       "fill": "none"
+      },
+      {
+       "id": "s2-warn-mark",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         130,
+         75
+        ],
+        [
+         "L",
+         130,
+         150
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 22,
+       "fill": "none"
+      },
+      {
+       "id": "s2-warn-dot",
+       "type": "ellipse",
+       "x": 118,
+       "y": 178,
+       "w": 24,
+       "h": 24,
+       "fill": "#e9eaea"
+      }
+     ],
+     "pivotX": 130,
+     "pivotY": 115,
+     "motion": {
+      "role": "prop",
+      "reason": "The warning sign shrinks as it is ruled out."
+     },
+     "keys": [
+      {
+       "t": 1.22,
+       "scaleX": 1,
+       "scaleY": 1
+      },
+      {
+       "t": 1.95,
+       "scaleX": 0.78,
+       "scaleY": 0.78
+      }
+     ]
+    },
+    {
+     "id": "s2-warn-x",
+     "type": "line",
+     "x": 700,
+     "y": 250,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       340,
+       320
+      ]
+     ],
+     "lineWidth": 16,
+     "color": "#e0463c",
+     "keys": [
+      {
+       "t": 1.22,
+       "progress": 0
+      },
+      {
+       "t": 1.8,
+       "progress": 1
+      }
+     ]
+    },
+    {
+     "id": "s2-city",
+     "type": "group",
+     "x": 110,
+     "y": 1000,
+     "children": [
+      {
+       "id": "s2-b1",
+       "type": "rect",
+       "x": 0,
+       "y": 160,
+       "w": 160,
+       "h": 340,
+       "fill": "#3a4048",
+       "radius": 0
+      },
+      {
+       "id": "s2-b2",
+       "type": "rect",
+       "x": 180,
+       "y": 60,
+       "w": 190,
+       "h": 440,
+       "fill": "#3a4048",
+       "radius": 0
+      },
+      {
+       "id": "s2-b3",
+       "type": "rect",
+       "x": 390,
+       "y": 210,
+       "w": 150,
+       "h": 290,
+       "fill": "#3a4048",
+       "radius": 0
+      },
+      {
+       "id": "s2-b4",
+       "type": "rect",
+       "x": 560,
+       "y": 110,
+       "w": 200,
+       "h": 390,
+       "fill": "#3a4048",
+       "radius": 0
+      },
+      {
+       "id": "s2-b5",
+       "type": "rect",
+       "x": 780,
+       "y": 240,
+       "w": 180,
+       "h": 260,
+       "fill": "#3a4048",
+       "radius": 0
+      },
+      {
+       "id": "s2-w1",
+       "type": "rect",
+       "x": 220,
+       "y": 120,
+       "w": 34,
+       "h": 40,
+       "fill": "#d9c77a",
+       "radius": 0
+      },
+      {
+       "id": "s2-w2",
+       "type": "rect",
+       "x": 300,
+       "y": 220,
+       "w": 34,
+       "h": 40,
+       "fill": "#d9c77a",
+       "radius": 0
+      },
+      {
+       "id": "s2-w3",
+       "type": "rect",
+       "x": 610,
+       "y": 180,
+       "w": 34,
+       "h": 40,
+       "fill": "#d9c77a",
+       "radius": 0
+      },
+      {
+       "id": "s2-w4",
+       "type": "rect",
+       "x": 830,
+       "y": 300,
+       "w": 34,
+       "h": 40,
+       "fill": "#d9c77a",
+       "radius": 0
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The skyline and its windows lose their moonlit brightness."
+     },
+     "keys": [
+      {
+       "t": 2.25,
+       "alpha": 1,
+       "y": 1000
+      },
+      {
+       "t": 3.4,
+       "alpha": 0.45,
+       "y": 1012
+      }
+     ]
+    },
+    {
+     "id": "s2-p",
+     "type": "group",
+     "x": 1010,
+     "y": 1600,
+     "children": [
+      {
+       "id": "s2-p-legs",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -34,
+         0
+        ],
+        [
+         "L",
+         -24,
+         -190
+        ],
+        [
+         "M",
+         34,
+         0
+        ],
+        [
+         "L",
+         24,
+         -190
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 40,
+       "fill": "none"
+      },
+      {
+       "id": "s2-p-torso",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         0,
+         -200
+        ],
+        [
+         "L",
+         0,
+         -360
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 78,
+       "fill": "none"
+      },
+      {
+       "id": "s2-p-arm-l",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -44,
+         -350
+        ],
+        [
+         "L",
+         -72,
+         -215
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 30,
+       "fill": "none"
+      },
+      {
+       "id": "s2-p-arm-r",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         44,
+         -350
+        ],
+        [
+         "L",
+         72,
+         -215
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 30,
+       "fill": "none"
+      },
+      {
+       "id": "s2-p-head",
+       "type": "group",
+       "x": 0,
+       "y": -400,
+       "children": [
+        {
+         "id": "s2-p-skull",
+         "type": "ellipse",
+         "x": -54,
+         "y": -112,
+         "w": 108,
+         "h": 108,
+         "fill": "#e9eaea"
+        }
+       ],
+       "pivotX": 0,
+       "pivotY": 0,
+       "motion": {
+        "role": "actor",
+        "reason": "A person in the street looks up at the darkened sky."
+       },
+       "keys": [
+        {
+         "t": 2.3,
+         "angle": 0
+        },
+        {
+         "t": 3.0,
+         "angle": -0.3
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "s2-noboom",
+      "cue_index": 2,
+      "kind": "state_change",
+      "layer_ids": [
+       "s2-boom",
+       "s2-boom-x"
+      ],
+      "start": 2.42,
+      "end": 3.22,
+      "before": "An explosion icon is shown at full size.",
+      "after": "The explosion is struck through in red and shrunk.",
+      "purpose": "Rules out a dramatic explosion."
+     },
+     {
+      "id": "s2-nowarn",
+      "cue_index": 3,
+      "kind": "state_change",
+      "layer_ids": [
+       "s2-warn",
+       "s2-warn-x"
+      ],
+      "start": 3.54,
+      "end": 4.27,
+      "before": "A warning sign is shown at full size.",
+      "after": "The warning sign is struck through and shrunk.",
+      "purpose": "Rules out any warning beforehand."
+     },
+     {
+      "id": "s2-dark",
+      "cue_index": 4,
+      "kind": "state_change",
+      "layer_ids": [
+       "s2-glow",
+       "s2-city"
+      ],
+      "start": 4.57,
+      "end": 5.72,
+      "before": "Moonlit sky glows behind a bright skyline.",
+      "after": "The sky and skyline have both gone dim.",
+      "purpose": "Shows the only visible change is a darker night."
+     },
+     {
+      "id": "s2-look",
+      "cue_index": 4,
+      "kind": "action",
+      "layer_ids": [
+       "s2-p-head"
+      ],
+      "start": 4.62,
+      "end": 5.32,
+      "before": "The person faces forward.",
+      "after": "The person looks up at the dark sky.",
+      "purpose": "A human notices the missing light."
+     }
+    ],
+    "graphics": [
+     {
+      "id": "s2-boom-x",
+      "role": "emphasis"
+     },
+     {
+      "id": "s2-warn-x",
+      "role": "emphasis"
+     }
+    ]
+   },
+   "portrait": {
+    "intent": "Two ruled-out icons stacked over a dimming skyline, a small person at street level.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "boom",
+      "role": "information",
+      "layer_ids": [
+       "s2-boom",
+       "s2-boom-x"
+      ],
+      "region": {
+       "x": 100,
+       "y": 240,
+       "w": 360,
+       "h": 340
+      },
+      "intent": "Explosion ruled out."
+     },
+     {
+      "id": "warn",
+      "role": "information",
+      "layer_ids": [
+       "s2-warn",
+       "s2-warn-x"
+      ],
+      "region": {
+       "x": 690,
+       "y": 240,
+       "w": 360,
+       "h": 340
+      },
+      "intent": "Warning ruled out."
+     },
+     {
+      "id": "sky",
+      "role": "prop",
+      "layer_ids": [
+       "s2-glow",
+       "s2-city"
+      ],
+      "region": {
+       "x": 100,
+       "y": 690,
+       "w": 990,
+       "h": 830
+      },
+      "intent": "The sky and city go darker."
+     },
+     {
+      "id": "walker",
+      "role": "actor",
+      "layer_ids": [
+       "s2-p"
+      ],
+      "region": {
+       "x": 900,
+       "y": 1055,
+       "w": 220,
+       "h": 575
+      },
+      "intent": "Someone notices the dark sky."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "start": 6.32,
+   "end": 8.66,
+   "layers": [
+    {
+     "id": "s3-shore",
+     "type": "group",
+     "x": 0,
+     "y": 0,
+     "children": [
+      {
+       "id": "s3-sand",
+       "type": "rect",
+       "x": 100,
+       "y": 1100,
+       "w": 1000,
+       "h": 540,
+       "fill": "#3b3a36",
+       "radius": 6
+      }
+     ]
+    },
+    {
+     "id": "s3-sun",
+     "type": "group",
+     "x": 810,
+     "y": 760,
+     "children": [
+      {
+       "id": "s3-sun-disc",
+       "type": "ellipse",
+       "x": 0,
+       "y": 0,
+       "w": 170,
+       "h": 170,
+       "fill": "#e8d9a0"
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The sun rises above the horizon: it is morning."
+     },
+     "keys": [
+      {
+       "t": 0.05,
+       "y": 760
+      },
+      {
+       "t": 0.75,
+       "y": 470
+      }
+     ]
+    },
+    {
+     "id": "s3-water",
+     "type": "group",
+     "x": 100,
+     "y": 820,
+     "children": [
+      {
+       "id": "s3-sea",
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 1000,
+       "h": 300,
+       "fill": "#26323d",
+       "radius": 0
+      },
+      {
+       "id": "s3-wave-a",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         30,
+         60
+        ],
+        [
+         "Q",
+         130,
+         20,
+         230,
+         60
+        ],
+        [
+         "Q",
+         330,
+         100,
+         430,
+         60
+        ],
+        [
+         "Q",
+         530,
+         20,
+         630,
+         60
+        ],
+        [
+         "Q",
+         730,
+         100,
+         830,
+         60
+        ]
+       ],
+       "stroke": "#9aa0a6",
+       "lineWidth": 8,
+       "fill": "none"
+      },
+      {
+       "id": "s3-wave-b",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         120,
+         170
+        ],
+        [
+         "Q",
+         220,
+         130,
+         320,
+         170
+        ],
+        [
+         "Q",
+         420,
+         210,
+         520,
+         170
+        ],
+        [
+         "Q",
+         620,
+         130,
+         720,
+         170
+        ],
+        [
+         "Q",
+         820,
+         210,
+         920,
+         170
+        ]
+       ],
+       "stroke": "#9aa0a6",
+       "lineWidth": 8,
+       "fill": "none"
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "The waterline pulls back down the beach in the wrong way."
+     },
+     "keys": [
+      {
+       "t": 0.9,
+       "y": 820
+      },
+      {
+       "t": 1.9,
+       "y": 760
+      }
+     ]
+    },
+    {
+     "id": "s3-p",
+     "type": "group",
+     "x": 330,
+     "y": 1620,
+     "children": [
+      {
+       "id": "s3-p-legs",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -34,
+         0
+        ],
+        [
+         "L",
+         -24,
+         -190
+        ],
+        [
+         "M",
+         34,
+         0
+        ],
+        [
+         "L",
+         24,
+         -190
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 40,
+       "fill": "none"
+      },
+      {
+       "id": "s3-p-torso",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         0,
+         -200
+        ],
+        [
+         "L",
+         0,
+         -360
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 78,
+       "fill": "none"
+      },
+      {
+       "id": "s3-p-arm-l",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -44,
+         -350
+        ],
+        [
+         "L",
+         -72,
+         -215
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 30,
+       "fill": "none"
+      },
+      {
+       "id": "s3-p-arm-r",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         44,
+         -350
+        ],
+        [
+         "L",
+         72,
+         -215
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 30,
+       "fill": "none"
+      },
+      {
+       "id": "s3-p-head",
+       "type": "group",
+       "x": 0,
+       "y": -400,
+       "children": [
+        {
+         "id": "s3-p-skull",
+         "type": "ellipse",
+         "x": -54,
+         "y": -112,
+         "w": 108,
+         "h": 108,
+         "fill": "#e9eaea"
+        }
+       ],
+       "pivotX": 0,
+       "pivotY": 0,
+       "motion": {
+        "role": "actor",
+        "reason": "The beachgoer tilts their head, puzzled at the sea."
+       },
+       "keys": [
+        {
+         "t": 1.0,
+         "angle": 0
+        },
+        {
+         "t": 1.5,
+         "angle": 0.28
+        },
+        {
+         "t": 2.0,
+         "angle": 0.18
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s3-q",
+     "type": "group",
+     "x": 420,
+     "y": 900,
+     "children": [
+      {
+       "id": "s3-q-mark",
+       "type": "text",
+       "x": 0,
+       "y": 0,
+       "text": "?",
+       "size": 150,
+       "color": "#e0463c",
+       "w": 120,
+       "bold": true
+      }
+     ],
+     "from": 0.98
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "s3-rise",
+      "cue_index": 5,
+      "kind": "state_change",
+      "layer_ids": [
+       "s3-sun"
+      ],
+      "start": 6.37,
+      "end": 7.07,
+      "before": "The sun sits low at the horizon.",
+      "after": "The sun has risen into the sky.",
+      "purpose": "Marks the jump to the next morning."
+     },
+     {
+      "id": "s3-ebb",
+      "cue_index": 6,
+      "kind": "state_change",
+      "layer_ids": [
+       "s3-water"
+      ],
+      "start": 7.22,
+      "end": 8.22,
+      "before": "The sea sits at its usual line.",
+      "after": "The sea has pulled away from the shore.",
+      "purpose": "Shows the sea behaving wrongly."
+     },
+     {
+      "id": "s3-puzzle",
+      "cue_index": 6,
+      "kind": "action",
+      "layer_ids": [
+       "s3-p-head"
+      ],
+      "start": 7.32,
+      "end": 8.32,
+      "before": "The beachgoer stands upright.",
+      "after": "The beachgoer has tilted their head, puzzled.",
+      "purpose": "A person reacts to the strange sea."
+     }
+    ],
+    "graphics": []
+   },
+   "portrait": {
+    "intent": "Beach at dawn: rising sun top right, sea band mid-frame, puzzled person full-body bottom left.",
+    "background_ids": [
+     "s3-shore"
+    ],
+    "regions": [
+     {
+      "id": "sun",
+      "role": "prop",
+      "layer_ids": [
+       "s3-sun"
+      ],
+      "region": {
+       "x": 800,
+       "y": 460,
+       "w": 190,
+       "h": 480
+      },
+      "intent": "The sun rising marks morning."
+     },
+     {
+      "id": "sea",
+      "role": "prop",
+      "layer_ids": [
+       "s3-water"
+      ],
+      "region": {
+       "x": 100,
+       "y": 750,
+       "w": 1000,
+       "h": 380
+      },
+      "intent": "The sea pulling back."
+     },
+     {
+      "id": "beachgoer",
+      "role": "actor",
+      "layer_ids": [
+       "s3-p",
+       "s3-q"
+      ],
+      "region": {
+       "x": 220,
+       "y": 880,
+       "w": 360,
+       "h": 770
+      },
+      "intent": "The puzzled person and the question mark."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "start": 8.66,
+   "end": 13.9,
+   "layers": [
+    {
+     "id": "s4-bulge",
+     "type": "ellipse",
+     "x": 160,
+     "y": 490,
+     "w": 440,
+     "h": 260,
+     "fill": "#2d4a63",
+     "motion": {
+      "role": "prop",
+      "reason": "The ocean bulge pulled toward the Moon flattens once the Moon is gone."
+     },
+     "keys": [
+      {
+       "t": 2.6,
+       "w": 440,
+       "x": 160
+      },
+      {
+       "t": 3.6,
+       "w": 330,
+       "x": 215
+      }
+     ]
+    },
+    {
+     "id": "s4-earth",
+     "type": "group",
+     "x": 230,
+     "y": 470,
+     "children": [
+      {
+       "id": "s4-earth-disc",
+       "type": "ellipse",
+       "x": 0,
+       "y": 0,
+       "w": 300,
+       "h": 300,
+       "fill": "#3a4048",
+       "stroke": "#e9eaea",
+       "lineWidth": 6
+      },
+      {
+       "id": "s4-land",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         70,
+         90
+        ],
+        [
+         "Q",
+         140,
+         50,
+         190,
+         110
+        ],
+        [
+         "Q",
+         150,
+         170,
+         90,
+         150
+        ],
+        [
+         "Z"
+        ]
+       ],
+       "stroke": "none",
+       "lineWidth": 1,
+       "fill": "#6f7780"
+      }
+     ]
+    },
+    {
+     "id": "s4-moon",
+     "type": "group",
+     "x": 880,
+     "y": 545,
+     "children": [
+      {
+       "id": "s4-moon-disc",
+       "type": "ellipse",
+       "x": 0,
+       "y": 0,
+       "w": 150,
+       "h": 150,
+       "fill": "#e9eaea"
+      },
+      {
+       "id": "s4-moon-crater-a",
+       "type": "ellipse",
+       "x": 32.72727272727273,
+       "y": 39.54545454545454,
+       "w": 36.81818181818181,
+       "h": 29.999999999999996,
+       "fill": "#b9bcbf"
+      },
+      {
+       "id": "s4-moon-crater-b",
+       "type": "ellipse",
+       "x": 87.27272727272727,
+       "y": 87.27272727272727,
+       "w": 27.27272727272727,
+       "h": 23.18181818181818,
+       "fill": "#b9bcbf"
+      },
+      {
+       "id": "s4-moon-crater-c",
+       "type": "ellipse",
+       "x": 95.45454545454545,
+       "y": 35.45454545454545,
+       "w": 17.727272727272727,
+       "h": 14.999999999999998,
+       "fill": "#c8cbce"
+      }
+     ],
+     "pivotX": 75.0,
+     "pivotY": 75.0,
+     "motion": {
+      "role": "prop",
+      "reason": "The Moon is removed from the picture."
+     },
+     "keys": [
+      {
+       "t": 2.45,
+       "x": 880,
+       "alpha": 1
+      },
+      {
+       "t": 3.0,
+       "x": 960,
+       "alpha": 0
+      }
+     ]
+    },
+    {
+     "id": "s4-pull",
+     "type": "arrow",
+     "x": 600,
+     "y": 620,
+     "w": 280,
+     "lineWidth": 8,
+     "color": "#e0463c",
+     "to": 2.35,
+     "keys": [
+      {
+       "t": 0.1,
+       "progress": 0
+      },
+      {
+       "t": 1.2,
+       "progress": 1
+      }
+     ],
+     "motion": {
+      "role": "information",
+      "reason": "The pull arrow draws from the ocean to the Moon."
+     }
+    },
+    {
+     "id": "s4-label-today",
+     "type": "text",
+     "x": 120,
+     "y": 1110,
+     "text": "TODAY",
+     "size": 46,
+     "color": "#9aa0a6",
+     "w": 300,
+     "bold": true
+    },
+    {
+     "id": "s4-bar-today",
+     "type": "rect",
+     "x": 120,
+     "y": 1180,
+     "w": 20,
+     "h": 90,
+     "fill": "#e9eaea",
+     "radius": 8,
+     "motion": {
+      "role": "information",
+      "reason": "Tide height bar for today grows to full."
+     },
+     "keys": [
+      {
+       "t": 1.3,
+       "w": 20
+      },
+      {
+       "t": 2.2,
+       "w": 900
+      }
+     ]
+    },
+    {
+     "id": "s4-label-none",
+     "type": "text",
+     "x": 120,
+     "y": 1330,
+     "text": "NO MOON",
+     "size": 46,
+     "color": "#9aa0a6",
+     "w": 300,
+     "bold": true
+    },
+    {
+     "id": "s4-bar-none",
+     "type": "rect",
+     "x": 120,
+     "y": 1400,
+     "w": 20,
+     "h": 90,
+     "fill": "#e0463c",
+     "radius": 8,
+     "motion": {
+      "role": "information",
+      "reason": "Tide height without the Moon grows only to about 45 percent."
+     },
+     "keys": [
+      {
+       "t": 3.7,
+       "w": 20
+      },
+      {
+       "t": 4.5,
+       "w": 400
+      }
+     ]
+    },
+    {
+     "id": "s4-half",
+     "type": "line",
+     "x": 570,
+     "y": 1160,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       350
+      ]
+     ],
+     "lineWidth": 5,
+     "color": "#9aa0a6"
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "s4-pull-ev",
+      "cue_index": 7,
+      "kind": "relationship",
+      "layer_ids": [
+       "s4-pull"
+      ],
+      "start": 8.76,
+      "end": 9.88,
+      "before": "Earth, its ocean bulge and the Moon sit apart.",
+      "after": "An arrow runs from the ocean bulge to the Moon.",
+      "purpose": "Shows the Moon pulling the ocean, which makes tides."
+     },
+     {
+      "id": "s4-today",
+      "cue_index": 8,
+      "kind": "state_change",
+      "layer_ids": [
+       "s4-bar-today"
+      ],
+      "start": 9.96,
+      "end": 10.86,
+      "before": "The TODAY tide bar is empty.",
+      "after": "The TODAY bar is full width.",
+      "purpose": "Sets the baseline: tides as they are now."
+     },
+     {
+      "id": "s4-remove",
+      "cue_index": 9,
+      "kind": "action",
+      "layer_ids": [
+       "s4-moon"
+      ],
+      "start": 11.11,
+      "end": 11.66,
+      "before": "The Moon sits to the right of Earth.",
+      "after": "The Moon has slid away and vanished.",
+      "purpose": "Removes the Moon from the tide system."
+     },
+     {
+      "id": "s4-flatten",
+      "cue_index": 9,
+      "kind": "state_change",
+      "layer_ids": [
+       "s4-bulge"
+      ],
+      "start": 11.26,
+      "end": 12.26,
+      "before": "The ocean bulge is stretched toward the Moon.",
+      "after": "The bulge has shrunk close to Earth.",
+      "purpose": "Shows tides weakening without the Moon."
+     },
+     {
+      "id": "s4-less",
+      "cue_index": 10,
+      "kind": "state_change",
+      "layer_ids": [
+       "s4-bar-none"
+      ],
+      "start": 12.36,
+      "end": 13.16,
+      "before": "The NO MOON tide bar is empty.",
+      "after": "The NO MOON bar stops before the halfway line.",
+      "purpose": "Quantifies the tides as less than half."
+     }
+    ],
+    "graphics": [
+     {
+      "id": "s4-pull",
+      "role": "connector",
+      "event_id": "s4-pull-ev",
+      "relation": "The Moon's gravity draws the ocean bulge toward it.",
+      "directed": true,
+      "source": {
+       "layer_id": "s4-bulge",
+       "x": 440,
+       "y": 130
+      },
+      "target": {
+       "layer_id": "s4-moon",
+       "x": 0,
+       "y": 75
+      }
+     },
+     {
+      "id": "s4-half",
+      "role": "emphasis"
+     }
+    ]
+   },
+   "portrait": {
+    "intent": "Earth and Moon diagram in the top half, a two-bar tide meter in the bottom half.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "system",
+      "role": "prop",
+      "layer_ids": [
+       "s4-bulge",
+       "s4-earth",
+       "s4-moon",
+       "s4-pull"
+      ],
+      "region": {
+       "x": 150,
+       "y": 460,
+       "w": 970,
+       "h": 320
+      },
+      "intent": "Moon pulling the ocean, then removed."
+     },
+     {
+      "id": "meter",
+      "role": "information",
+      "layer_ids": [
+       "s4-label-today",
+       "s4-bar-today",
+       "s4-label-none",
+       "s4-bar-none",
+       "s4-half"
+      ],
+      "region": {
+       "x": 110,
+       "y": 1100,
+       "w": 940,
+       "h": 420
+      },
+      "intent": "Tide height today against without the Moon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "start": 13.9,
+   "end": 17.43,
+   "layers": [
+    {
+     "id": "s5-seabed",
+     "type": "group",
+     "x": 0,
+     "y": 0,
+     "children": [
+      {
+       "id": "s5-water",
+       "type": "rect",
+       "x": 100,
+       "y": 200,
+       "w": 1000,
+       "h": 1440,
+       "fill": "#16212b",
+       "radius": 10
+      },
+      {
+       "id": "s5-floor",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         100,
+         1540
+        ],
+        [
+         "Q",
+         400,
+         1490,
+         700,
+         1540
+        ],
+        [
+         "Q",
+         900,
+         1570,
+         1100,
+         1530
+        ]
+       ],
+       "stroke": "#3b3a36",
+       "lineWidth": 30,
+       "fill": "none"
+      }
+     ]
+    },
+    {
+     "id": "s5-moon",
+     "type": "group",
+     "x": 820,
+     "y": 260,
+     "children": [
+      {
+       "id": "s5-moon-disc",
+       "type": "ellipse",
+       "x": 0,
+       "y": 0,
+       "w": 150,
+       "h": 150,
+       "fill": "#e9eaea"
+      },
+      {
+       "id": "s5-moon-crater-a",
+       "type": "ellipse",
+       "x": 32.72727272727273,
+       "y": 39.54545454545454,
+       "w": 36.81818181818181,
+       "h": 29.999999999999996,
+       "fill": "#b9bcbf",
+       "keys": [
+        {
+         "t": 2.1,
+         "alpha": 1
+        },
+        {
+         "t": 2.25,
+         "alpha": 0
+        }
+       ]
+      },
+      {
+       "id": "s5-moon-crater-b",
+       "type": "ellipse",
+       "x": 87.27272727272727,
+       "y": 87.27272727272727,
+       "w": 27.27272727272727,
+       "h": 23.18181818181818,
+       "fill": "#b9bcbf",
+       "keys": [
+        {
+         "t": 2.1,
+         "alpha": 1
+        },
+        {
+         "t": 2.25,
+         "alpha": 0
+        }
+       ]
+      },
+      {
+       "id": "s5-moon-crater-c",
+       "type": "ellipse",
+       "x": 95.45454545454545,
+       "y": 35.45454545454545,
+       "w": 17.727272727272727,
+       "h": 14.999999999999998,
+       "fill": "#c8cbce",
+       "keys": [
+        {
+         "t": 2.1,
+         "alpha": 1
+        },
+        {
+         "t": 2.25,
+         "alpha": 0
+        }
+       ]
+      }
+     ],
+     "pivotX": 75.0,
+     "pivotY": 75.0,
+     "motion": {
+      "role": "prop",
+      "reason": "The Moon blinks out, so the coral loses its moonlight cue."
+     },
+     "keys": [
+      {
+       "t": 2.1,
+       "scaleY": 1,
+       "alpha": 1
+      },
+      {
+       "t": 2.35,
+       "scaleY": 0.05,
+       "alpha": 1
+      },
+      {
+       "t": 2.5,
+       "scaleY": 0.05,
+       "alpha": 0
+      }
+     ]
+    },
+    {
+     "id": "s5-beam",
+     "type": "line",
+     "x": 895,
+     "y": 410,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       -395,
+       700
+      ]
+     ],
+     "lineWidth": 10,
+     "color": "#e8d9a0",
+     "to": 2.05,
+     "motion": {
+      "role": "information",
+      "reason": "A beam of moonlight reaches down to the coral."
+     },
+     "keys": [
+      {
+       "t": 0.05,
+       "progress": 0
+      },
+      {
+       "t": 1.1,
+       "progress": 1
+      }
+     ]
+    },
+    {
+     "id": "s5-coral",
+     "type": "group",
+     "x": 300,
+     "y": 1100,
+     "children": [
+      {
+       "id": "s5-coral-a",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         200,
+         420
+        ],
+        [
+         "L",
+         200,
+         10
+        ],
+        [
+         "M",
+         200,
+         220
+        ],
+        [
+         "L",
+         90,
+         90
+        ],
+        [
+         "M",
+         200,
+         160
+        ],
+        [
+         "L",
+         320,
+         40
+        ],
+        [
+         "M",
+         90,
+         90
+        ],
+        [
+         "L",
+         60,
+         20
+        ],
+        [
+         "M",
+         320,
+         40
+        ],
+        [
+         "L",
+         370,
+         0
+        ]
+       ],
+       "stroke": "#d9a08f",
+       "lineWidth": 26,
+       "fill": "none"
+      },
+      {
+       "id": "s5-coral-b",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         560,
+         420
+        ],
+        [
+         "L",
+         560,
+         140
+        ],
+        [
+         "M",
+         560,
+         260
+        ],
+        [
+         "L",
+         470,
+         170
+        ],
+        [
+         "M",
+         560,
+         220
+        ],
+        [
+         "L",
+         660,
+         120
+        ]
+       ],
+       "stroke": "#b97f70",
+       "lineWidth": 24,
+       "fill": "none"
+      }
+     ]
+    },
+    {
+     "id": "s5-spawn",
+     "type": "group",
+     "x": 300,
+     "y": 1060,
+     "children": [
+      {
+       "id": "s5-d1",
+       "type": "ellipse",
+       "x": 170,
+       "y": 0,
+       "w": 22,
+       "h": 22,
+       "fill": "#f2e6c8"
+      },
+      {
+       "id": "s5-d2",
+       "type": "ellipse",
+       "x": 230,
+       "y": -40,
+       "w": 18,
+       "h": 18,
+       "fill": "#f2e6c8"
+      },
+      {
+       "id": "s5-d3",
+       "type": "ellipse",
+       "x": 120,
+       "y": -70,
+       "w": 16,
+       "h": 16,
+       "fill": "#f2e6c8"
+      },
+      {
+       "id": "s5-d4",
+       "type": "ellipse",
+       "x": 540,
+       "y": -20,
+       "w": 20,
+       "h": 20,
+       "fill": "#f2e6c8"
+      },
+      {
+       "id": "s5-d5",
+       "type": "ellipse",
+       "x": 600,
+       "y": -60,
+       "w": 16,
+       "h": 16,
+       "fill": "#f2e6c8"
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "Coral spawn rises on the moonlit cue, then sinks when the cue is gone."
+     },
+     "keys": [
+      {
+       "t": 1.2,
+       "y": 1060,
+       "alpha": 0
+      },
+      {
+       "t": 1.3,
+       "alpha": 1
+      },
+      {
+       "t": 1.85,
+       "y": 880
+      },
+      {
+       "t": 2.5,
+       "y": 880,
+       "alpha": 1
+      },
+      {
+       "t": 3.2,
+       "y": 1040,
+       "alpha": 0.25
+      }
+     ]
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "s5-light",
+      "cue_index": 11,
+      "kind": "relationship",
+      "layer_ids": [
+       "s5-beam"
+      ],
+      "start": 13.95,
+      "end": 15.0,
+      "before": "The Moon and coral sit apart in dark water.",
+      "after": "A beam of moonlight joins the Moon to the coral.",
+      "purpose": "Shows moonlight acting as the coral spawning cue."
+     },
+     {
+      "id": "s5-spawn-up",
+      "cue_index": 12,
+      "kind": "action",
+      "layer_ids": [
+       "s5-spawn"
+      ],
+      "start": 15.1,
+      "end": 15.75,
+      "before": "No spawn in the water.",
+      "after": "Spawn dots have risen above the coral.",
+      "purpose": "Shows the coral spawning on the moonlight cue."
+     },
+     {
+      "id": "s5-blink",
+      "cue_index": 13,
+      "kind": "signal_state",
+      "layer_ids": [
+       "s5-moon"
+      ],
+      "start": 16.0,
+      "end": 16.4,
+      "before": "The Moon is lit above the reef.",
+      "after": "The Moon has blinked out.",
+      "purpose": "The cue disappears."
+     },
+     {
+      "id": "s5-stop",
+      "cue_index": 13,
+      "kind": "action",
+      "layer_ids": [
+       "s5-spawn"
+      ],
+      "start": 16.4,
+      "end": 17.1,
+      "before": "Spawn dots float high.",
+      "after": "The dots sink back and fade.",
+      "purpose": "Shows spawning failing without the signal."
+     }
+    ],
+    "graphics": [
+     {
+      "id": "s5-beam",
+      "role": "connector",
+      "event_id": "s5-light",
+      "relation": "Moonlight travels from the Moon to the coral as its spawning signal.",
+      "directed": true,
+      "source": {
+       "layer_id": "s5-moon",
+       "x": 75,
+       "y": 150
+      },
+      "target": {
+       "layer_id": "s5-coral",
+       "x": 200,
+       "y": 10
+      }
+     }
+    ]
+   },
+   "portrait": {
+    "intent": "Tall underwater frame: Moon top right, beam diagonal down to coral at the bottom.",
+    "background_ids": [
+     "s5-seabed"
+    ],
+    "regions": [
+     {
+      "id": "moon",
+      "role": "prop",
+      "layer_ids": [
+       "s5-moon",
+       "s5-beam"
+      ],
+      "region": {
+       "x": 480,
+       "y": 250,
+       "w": 610,
+       "h": 880
+      },
+      "intent": "Moon and its light beam."
+     },
+     {
+      "id": "reef",
+      "role": "actor",
+      "layer_ids": [
+       "s5-coral",
+       "s5-spawn"
+      ],
+      "region": {
+       "x": 330,
+       "y": 790,
+       "w": 720,
+       "h": 750
+      },
+      "intent": "Coral and its spawn."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "start": 17.43,
+   "end": 22.82,
+   "layers": [
+    {
+     "id": "s6-years-label",
+     "type": "text",
+     "x": 140,
+     "y": 250,
+     "text": "MILLIONS OF YEARS",
+     "size": 44,
+     "color": "#9aa0a6",
+     "w": 700,
+     "bold": true
+    },
+    {
+     "id": "s6-time-track",
+     "type": "rect",
+     "x": 140,
+     "y": 320,
+     "w": 920,
+     "h": 24,
+     "fill": "#2a2f35",
+     "radius": 12
+    },
+    {
+     "id": "s6-time-bar",
+     "type": "rect",
+     "x": 140,
+     "y": 320,
+     "w": 24,
+     "h": 24,
+     "fill": "#e9eaea",
+     "radius": 12,
+     "motion": {
+      "role": "information",
+      "reason": "A timeline bar sweeps across millions of years."
+     },
+     "keys": [
+      {
+       "t": 0.1,
+       "w": 24
+      },
+      {
+       "t": 1.4,
+       "w": 920
+      }
+     ]
+    },
+    {
+     "id": "s6-earth",
+     "type": "group",
+     "x": 400,
+     "y": 800,
+     "children": [
+      {
+       "id": "s6-earth-disc",
+       "type": "ellipse",
+       "x": 0,
+       "y": 0,
+       "w": 400,
+       "h": 400,
+       "fill": "#3a4048",
+       "stroke": "#e9eaea",
+       "lineWidth": 6
+      },
+      {
+       "id": "s6-land",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         90,
+         120
+        ],
+        [
+         "Q",
+         200,
+         60,
+         280,
+         150
+        ],
+        [
+         "Q",
+         220,
+         240,
+         120,
+         210
+        ],
+        [
+         "Z"
+        ]
+       ],
+       "stroke": "none",
+       "lineWidth": 1,
+       "fill": "#6f7780"
+      }
+     ]
+    },
+    {
+     "id": "s6-axis",
+     "type": "group",
+     "x": 600,
+     "y": 1000,
+     "children": [
+      {
+       "id": "s6-axis-line",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         0,
+         -320
+        ],
+        [
+         "L",
+         0,
+         320
+        ]
+       ],
+       "stroke": "#e0463c",
+       "lineWidth": 10,
+       "fill": "none"
+      },
+      {
+       "id": "s6-tag-sum",
+       "type": "group",
+       "x": 0,
+       "y": 0,
+       "children": [
+        {
+         "id": "s6-tag-sum-box",
+         "type": "rect",
+         "x": -110,
+         "y": -400,
+         "w": 220,
+         "h": 64,
+         "fill": "#e8d9a0",
+         "radius": 8
+        },
+        {
+         "id": "s6-tag-sum-text",
+         "type": "text",
+         "x": -92,
+         "y": -390,
+         "text": "SUMMER",
+         "size": 40,
+         "color": "#1a1d21",
+         "w": 200,
+         "bold": true
+        }
+       ]
+      },
+      {
+       "id": "s6-tag-win",
+       "type": "group",
+       "x": 0,
+       "y": 0,
+       "children": [
+        {
+         "id": "s6-tag-win-box",
+         "type": "rect",
+         "x": -110,
+         "y": 340,
+         "w": 220,
+         "h": 64,
+         "fill": "#9fc3e0",
+         "radius": 8
+        },
+        {
+         "id": "s6-tag-win-text",
+         "type": "text",
+         "x": -86,
+         "y": 350,
+         "text": "WINTER",
+         "size": 40,
+         "color": "#1a1d21",
+         "w": 200,
+         "bold": true
+        }
+       ]
+      }
+     ],
+     "motion": {
+      "role": "prop",
+      "reason": "Earth's tilt axis wanders, carrying the season tags with it."
+     },
+     "keys": [
+      {
+       "t": 1.85,
+       "angle": 0.41
+      },
+      {
+       "t": 2.5,
+       "angle": 0.95
+      },
+      {
+       "t": 3.1,
+       "angle": 0.2
+      },
+      {
+       "t": 3.5,
+       "angle": 0.2
+      },
+      {
+       "t": 4.5,
+       "angle": -0.55
+      }
+     ]
+    },
+    {
+     "id": "s6-tilt-now",
+     "type": "text",
+     "x": 140,
+     "y": 1520,
+     "text": "TILT TODAY: 23.4°",
+     "size": 40,
+     "color": "#9aa0a6",
+     "w": 600,
+     "bold": true
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "s6-time",
+      "cue_index": 14,
+      "kind": "state_change",
+      "layer_ids": [
+       "s6-time-bar"
+      ],
+      "start": 17.53,
+      "end": 18.83,
+      "before": "The timeline bar is empty.",
+      "after": "The timeline bar spans millions of years.",
+      "purpose": "Shows a huge stretch of time passing."
+     },
+     {
+      "id": "s6-wander",
+      "cue_index": 15,
+      "kind": "action",
+      "layer_ids": [
+       "s6-axis"
+      ],
+      "start": 19.28,
+      "end": 20.53,
+      "before": "Earth's axis leans at about 23 degrees.",
+      "after": "The axis has swung far over and back.",
+      "purpose": "Shows the tilt drifting without the Moon to steady it."
+     },
+     {
+      "id": "s6-drag",
+      "cue_index": 16,
+      "kind": "action",
+      "layer_ids": [
+       "s6-axis",
+       "s6-tag-sum",
+       "s6-tag-win"
+      ],
+      "start": 20.93,
+      "end": 21.93,
+      "before": "The season tags sit near their usual places.",
+      "after": "The axis has swung the other way, dragging both season tags with it.",
+      "purpose": "Shows the seasons moving with the tilt."
+     }
+    ],
+    "graphics": [
+     {
+      "id": "s6-axis-line",
+      "role": "artwork"
+     }
+    ]
+   },
+   "portrait": {
+    "intent": "Timeline across the top, large Earth with a swinging tilt axis and season tags centred below.",
+    "background_ids": [],
+    "regions": [
+     {
+      "id": "time",
+      "role": "information",
+      "layer_ids": [
+       "s6-years-label",
+       "s6-time-track",
+       "s6-time-bar"
+      ],
+      "region": {
+       "x": 130,
+       "y": 240,
+       "w": 940,
+       "h": 120
+      },
+      "intent": "Millions of years passing."
+     },
+     {
+      "id": "globe",
+      "role": "prop",
+      "layer_ids": [
+       "s6-earth",
+       "s6-axis"
+      ],
+      "region": {
+       "x": 200,
+       "y": 520,
+       "w": 800,
+       "h": 960
+      },
+      "intent": "Earth and its wandering tilt with seasons."
+     },
+     {
+      "id": "note",
+      "role": "information",
+      "layer_ids": [
+       "s6-tilt-now"
+      ],
+      "region": {
+       "x": 130,
+       "y": 1510,
+       "w": 600,
+       "h": 60
+      },
+      "intent": "Today's tilt for reference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "start": 22.82,
+   "end": 27.95,
+   "layers": [
+    {
+     "id": "s7-sky",
+     "type": "group",
+     "x": 0,
+     "y": 0,
+     "children": [
+      {
+       "id": "s7-star1",
+       "type": "ellipse",
+       "x": 160,
+       "y": 260,
+       "w": 10,
+       "h": 10,
+       "fill": "#9aa0a6"
+      },
+      {
+       "id": "s7-star2",
+       "type": "ellipse",
+       "x": 980,
+       "y": 330,
+       "w": 8,
+       "h": 8,
+       "fill": "#9aa0a6"
+      },
+      {
+       "id": "s7-star3",
+       "type": "ellipse",
+       "x": 260,
+       "y": 620,
+       "w": 8,
+       "h": 8,
+       "fill": "#9aa0a6"
+      },
+      {
+       "id": "s7-star4",
+       "type": "ellipse",
+       "x": 1060,
+       "y": 700,
+       "w": 10,
+       "h": 10,
+       "fill": "#9aa0a6"
+      },
+      {
+       "id": "s7-ground",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         100,
+         1640
+        ],
+        [
+         "L",
+         1110,
+         1640
+        ]
+       ],
+       "stroke": "#5c6268",
+       "lineWidth": 6,
+       "fill": "none"
+      }
+     ]
+    },
+    {
+     "id": "s7-moon",
+     "type": "group",
+     "x": 530,
+     "y": 250,
+     "children": [
+      {
+       "id": "s7-moon-disc",
+       "type": "ellipse",
+       "x": 0,
+       "y": 0,
+       "w": 220,
+       "h": 220,
+       "fill": "#e9eaea"
+      },
+      {
+       "id": "s7-moon-crater-a",
+       "type": "ellipse",
+       "x": 48.0,
+       "y": 58.0,
+       "w": 54.0,
+       "h": 44.0,
+       "fill": "#b9bcbf",
+       "keys": [
+        {
+         "t": 0.4,
+         "alpha": 0
+        },
+        {
+         "t": 0.6,
+         "alpha": 1
+        }
+       ]
+      },
+      {
+       "id": "s7-moon-crater-b",
+       "type": "ellipse",
+       "x": 128.0,
+       "y": 128.0,
+       "w": 40.0,
+       "h": 34.0,
+       "fill": "#b9bcbf",
+       "keys": [
+        {
+         "t": 0.4,
+         "alpha": 0
+        },
+        {
+         "t": 0.6,
+         "alpha": 1
+        }
+       ]
+      },
+      {
+       "id": "s7-moon-crater-c",
+       "type": "ellipse",
+       "x": 140.0,
+       "y": 52.0,
+       "w": 26.0,
+       "h": 22.0,
+       "fill": "#c8cbce",
+       "keys": [
+        {
+         "t": 0.4,
+         "alpha": 0
+        },
+        {
+         "t": 0.6,
+         "alpha": 1
+        }
+       ]
+      }
+     ],
+     "pivotX": 110.0,
+     "pivotY": 110.0,
+     "motion": {
+      "role": "prop",
+      "reason": "The Moon switches back on."
+     },
+     "keys": [
+      {
+       "t": 0.05,
+       "scaleY": 0.05,
+       "alpha": 0
+      },
+      {
+       "t": 0.15,
+       "alpha": 1
+      },
+      {
+       "t": 0.6,
+       "scaleY": 1
+      }
+     ]
+    },
+    {
+     "id": "s7-ring",
+     "type": "ellipse",
+     "x": 500,
+     "y": 220,
+     "w": 280,
+     "h": 280,
+     "fill": "none",
+     "stroke": "#e0463c",
+     "lineWidth": 8,
+     "from": 1.78,
+     "pivotX": 140,
+     "pivotY": 140,
+     "keys": [
+      {
+       "t": 1.8,
+       "scaleX": 1.2,
+       "scaleY": 1.2,
+       "alpha": 0
+      },
+      {
+       "t": 2.3,
+       "scaleX": 1,
+       "scaleY": 1,
+       "alpha": 1
+      }
+     ]
+    },
+    {
+     "id": "s7-tide",
+     "type": "group",
+     "x": 140,
+     "y": 800,
+     "children": [
+      {
+       "id": "s7-tide-box",
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 170,
+       "h": 170,
+       "fill": "#1c2229",
+       "radius": 14,
+       "stroke": "#5c6268",
+       "lineWidth": 4
+      },
+      {
+       "id": "s7-tide-art",
+       "type": "group",
+       "x": 5,
+       "y": 20,
+       "children": [
+        {
+         "id": "s7-tide-w",
+         "type": "path",
+         "commands": [
+          [
+           "M",
+           0,
+           60
+          ],
+          [
+           "Q",
+           40,
+           20,
+           80,
+           60
+          ],
+          [
+           "Q",
+           120,
+           100,
+           160,
+           60
+          ]
+         ],
+         "stroke": "#9fc3e0",
+         "lineWidth": 16,
+         "fill": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s7-tide-link",
+     "type": "line",
+     "x": 640,
+     "y": 470,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       -415,
+       330
+      ]
+     ],
+     "lineWidth": 6,
+     "color": "#e8d9a0",
+     "motion": {
+      "role": "information",
+      "reason": "A line ties the Moon to something it holds steady."
+     },
+     "keys": [
+      {
+       "t": 2.8,
+       "progress": 0
+      },
+      {
+       "t": 3.4,
+       "progress": 1
+      }
+     ]
+    },
+    {
+     "id": "s7-coral",
+     "type": "group",
+     "x": 470,
+     "y": 800,
+     "children": [
+      {
+       "id": "s7-coral-box",
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 170,
+       "h": 170,
+       "fill": "#1c2229",
+       "radius": 14,
+       "stroke": "#5c6268",
+       "lineWidth": 4
+      },
+      {
+       "id": "s7-coral-art",
+       "type": "group",
+       "x": 5,
+       "y": 20,
+       "children": [
+        {
+         "id": "s7-coral-w",
+         "type": "path",
+         "commands": [
+          [
+           "M",
+           80,
+           130
+          ],
+          [
+           "L",
+           80,
+           20
+          ],
+          [
+           "M",
+           80,
+           70
+          ],
+          [
+           "L",
+           30,
+           30
+          ],
+          [
+           "M",
+           80,
+           60
+          ],
+          [
+           "L",
+           130,
+           20
+          ]
+         ],
+         "stroke": "#d9a08f",
+         "lineWidth": 16,
+         "fill": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s7-coral-link",
+     "type": "line",
+     "x": 640,
+     "y": 470,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       -85,
+       330
+      ]
+     ],
+     "lineWidth": 6,
+     "color": "#e8d9a0",
+     "motion": {
+      "role": "information",
+      "reason": "A line ties the Moon to something it holds steady."
+     },
+     "keys": [
+      {
+       "t": 3.0,
+       "progress": 0
+      },
+      {
+       "t": 3.6,
+       "progress": 1
+      }
+     ]
+    },
+    {
+     "id": "s7-globe",
+     "type": "group",
+     "x": 800,
+     "y": 800,
+     "children": [
+      {
+       "id": "s7-globe-box",
+       "type": "rect",
+       "x": 0,
+       "y": 0,
+       "w": 170,
+       "h": 170,
+       "fill": "#1c2229",
+       "radius": 14,
+       "stroke": "#5c6268",
+       "lineWidth": 4
+      },
+      {
+       "id": "s7-globe-art",
+       "type": "group",
+       "x": 5,
+       "y": 20,
+       "children": [
+        {
+         "id": "s7-globe-w",
+         "type": "ellipse",
+         "x": 20,
+         "y": 0,
+         "w": 130,
+         "h": 130,
+         "fill": "#3a4048",
+         "stroke": "#e9eaea",
+         "lineWidth": 6
+        },
+        {
+         "id": "s7-globe-axis",
+         "type": "path",
+         "commands": [
+          [
+           "M",
+           60,
+           -10
+          ],
+          [
+           "L",
+           110,
+           140
+          ]
+         ],
+         "stroke": "#e0463c",
+         "lineWidth": 6,
+         "fill": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s7-globe-link",
+     "type": "line",
+     "x": 640,
+     "y": 470,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       245,
+       330
+      ]
+     ],
+     "lineWidth": 6,
+     "color": "#e8d9a0",
+     "motion": {
+      "role": "information",
+      "reason": "A line ties the Moon to something it holds steady."
+     },
+     "keys": [
+      {
+       "t": 3.1999999999999997,
+       "progress": 0
+      },
+      {
+       "t": 3.8,
+       "progress": 1
+      }
+     ]
+    },
+    {
+     "id": "s7-p",
+     "type": "group",
+     "x": 900,
+     "y": 1630,
+     "children": [
+      {
+       "id": "s7-p-legs",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -34,
+         0
+        ],
+        [
+         "L",
+         -24,
+         -190
+        ],
+        [
+         "M",
+         34,
+         0
+        ],
+        [
+         "L",
+         24,
+         -190
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 40,
+       "fill": "none"
+      },
+      {
+       "id": "s7-p-torso",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         0,
+         -200
+        ],
+        [
+         "L",
+         0,
+         -360
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 78,
+       "fill": "none"
+      },
+      {
+       "id": "s7-p-arm-l",
+       "type": "path",
+       "commands": [
+        [
+         "M",
+         -44,
+         -350
+        ],
+        [
+         "L",
+         -72,
+         -215
+        ]
+       ],
+       "stroke": "#e9eaea",
+       "lineWidth": 30,
+       "fill": "none"
+      },
+      {
+       "id": "s7-p-arm",
+       "type": "group",
+       "x": 44,
+       "y": -350,
+       "children": [
+        {
+         "id": "s7-p-arm-r",
+         "type": "path",
+         "commands": [
+          [
+           "M",
+           0,
+           0
+          ],
+          [
+           "L",
+           28,
+           135
+          ]
+         ],
+         "stroke": "#e9eaea",
+         "lineWidth": 30,
+         "fill": "none"
+        }
+       ],
+       "pivotX": 0,
+       "pivotY": 0,
+       "motion": {
+        "role": "actor",
+        "reason": "The person raises an arm to point up at the Moon."
+       },
+       "keys": [
+        {
+         "t": 0.85,
+         "angle": 0
+        },
+        {
+         "t": 1.3,
+         "angle": 2.75
+        }
+       ]
+      },
+      {
+       "id": "s7-p-head",
+       "type": "group",
+       "x": 0,
+       "y": -400,
+       "children": [
+        {
+         "id": "s7-p-skull",
+         "type": "ellipse",
+         "x": -54,
+         "y": -112,
+         "w": 108,
+         "h": 108,
+         "fill": "#e9eaea"
+        }
+       ],
+       "pivotX": 0,
+       "pivotY": 0,
+       "motion": {
+        "role": "actor",
+        "reason": "The person tips their head up toward the Moon."
+       },
+       "keys": [
+        {
+         "t": 0.85,
+         "angle": 0
+        },
+        {
+         "t": 1.3,
+         "angle": -0.3
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "b3_semantics": {
+    "events": [
+     {
+      "id": "s7-back",
+      "cue_index": 18,
+      "kind": "signal_state",
+      "layer_ids": [
+       "s7-moon"
+      ],
+      "start": 22.87,
+      "end": 23.42,
+      "before": "The sky is empty.",
+      "after": "The Moon is back, full and bright.",
+      "purpose": "Returns to reality for the call to action."
+     },
+     {
+      "id": "s7-point",
+      "cue_index": 19,
+      "kind": "action",
+      "layer_ids": [
+       "s7-p-arm",
+       "s7-p-head"
+      ],
+      "start": 23.67,
+      "end": 24.12,
+      "before": "The person stands with arms down.",
+      "after": "The person points and looks up at the Moon.",
+      "purpose": "Acts out the instruction: look up."
+     },
+     {
+      "id": "s7-links",
+      "cue_index": 21,
+      "kind": "relationship",
+      "layer_ids": [
+       "s7-tide-link",
+       "s7-coral-link",
+       "s7-globe-link"
+      ],
+      "start": 25.62,
+      "end": 26.82,
+      "before": "The Moon and the three icons sit apart.",
+      "after": "Lines join the Moon to tides, coral and the tilted globe.",
+      "purpose": "Ties the Moon to everything the video showed it holding together."
+     }
+    ],
+    "graphics": [
+     {
+      "id": "s7-ring",
+      "role": "emphasis"
+     },
+     {
+      "id": "s7-tide-link",
+      "role": "connector",
+      "event_id": "s7-links",
+      "relation": "The Moon steadies this part of Earth.",
+      "directed": false,
+      "source": {
+       "layer_id": "s7-moon",
+       "x": 110,
+       "y": 220
+      },
+      "target": {
+       "layer_id": "s7-tide",
+       "x": 85,
+       "y": 0
+      }
+     },
+     {
+      "id": "s7-coral-link",
+      "role": "connector",
+      "event_id": "s7-links",
+      "relation": "The Moon steadies this part of Earth.",
+      "directed": false,
+      "source": {
+       "layer_id": "s7-moon",
+       "x": 110,
+       "y": 220
+      },
+      "target": {
+       "layer_id": "s7-coral",
+       "x": 85,
+       "y": 0
+      }
+     },
+     {
+      "id": "s7-globe-link",
+      "role": "connector",
+      "event_id": "s7-links",
+      "relation": "The Moon steadies this part of Earth.",
+      "directed": false,
+      "source": {
+       "layer_id": "s7-moon",
+       "x": 110,
+       "y": 220
+      },
+      "target": {
+       "layer_id": "s7-globe",
+       "x": 85,
+       "y": 0
+      }
+     }
+    ]
+   },
+   "portrait": {
+    "intent": "Moon high centre, three icons in a row mid-frame tied to it, the person pointing up bottom right.",
+    "background_ids": [
+     "s7-sky"
+    ],
+    "regions": [
+     {
+      "id": "moon",
+      "role": "prop",
+      "layer_ids": [
+       "s7-moon",
+       "s7-ring"
+      ],
+      "region": {
+       "x": 440,
+       "y": 185,
+       "w": 400,
+       "h": 380
+      },
+      "intent": "The Moon returns and is singled out."
+     },
+     {
+      "id": "links",
+      "role": "information",
+      "layer_ids": [
+       "s7-tide",
+       "s7-coral",
+       "s7-globe",
+       "s7-tide-link",
+       "s7-coral-link",
+       "s7-globe-link"
+      ],
+      "region": {
+       "x": 130,
+       "y": 460,
+       "w": 860,
+       "h": 530
+      },
+      "intent": "What the Moon holds together."
+     },
+     {
+      "id": "pointer",
+      "role": "actor",
+      "layer_ids": [
+       "s7-p"
+      ],
+      "region": {
+       "x": 780,
+       "y": 1060,
+       "w": 300,
+       "h": 610
+      },
+      "intent": "Person looking and pointing up."
+     }
+    ]
+   }
+  }
+ ],
+ "music": {
+  "path": "audio/music/bgm-investigations.mp3",
+  "gain": 0.07
+ },
+ "ambience": [
+  {
+   "path": "audio/sfx/amb_outdoor1_loop.ogg",
+   "start": 0,
+   "end": 6.32,
+   "gain": 0.05
+  },
+  {
+   "path": "audio/sfx/loop_water_01.ogg",
+   "start": 6.32,
+   "end": 17.43,
+   "gain": 0.06
+  },
+  {
+   "path": "audio/sfx/amb_outdoor1_loop.ogg",
+   "start": 17.43,
+   "end": 27.956,
+   "gain": 0.05
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "file",
+   "path": "audio/sfx/glitch_001.ogg",
+   "time": 0.62,
+   "gain": 0.5
+  },
+  {
+   "kind": "file",
+   "path": "audio/sfx/minimize_001.ogg",
+   "time": 2.45,
+   "gain": 0.35
+  },
+  {
+   "kind": "file",
+   "path": "audio/sfx/minimize_001.ogg",
+   "time": 3.56,
+   "gain": 0.35
+  },
+  {
+   "kind": "file",
+   "path": "audio/sfx/bubble_01.ogg",
+   "time": 15.12,
+   "gain": 0.4
+  },
+  {
+   "kind": "file",
+   "path": "audio/sfx/glitch_002.ogg",
+   "time": 16.0,
+   "gain": 0.45
+  },
+  {
+   "kind": "file",
+   "path": "audio/sfx/maximize_001.ogg",
+   "time": 22.88,
+   "gain": 0.35
+  }
+ ]
+}
