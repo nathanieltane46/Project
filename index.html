@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanskari Club waitlist</title>
 <meta name="description" content="Sanskari Club tees: desi humour, heavyweight cotton. Join the waitlist and get 15% off your first order.">
+<!-- shortcut: og:image is relative; WhatsApp and Instagram need the full https:// URL, swap it in once the site has a domain -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sanskari Club: tees for the mostly well-raised">
+<meta property="og:description" content="Desi humour tees. Join the waitlist and get 15% off your first order.">
+<meta property="og:image" content="img/sanskari-tee.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1b19'/%3E%3Cg fill='%23e08a2c'%3E%3Cpath d='M32 10c8 10 8 24 0 34c-8-10-8-24 0-34z'/%3E%3Cpath d='M12 24c11 1 19 10 20 20c-11 0-19-8-20-20z'/%3E%3Cpath d='M52 24c-11 1-19 10-20 20c11 0 19-8 20-20z'/%3E%3C/g%3E%3Cpath d='M14 50h36' stroke='%23e08a2c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;600;700&family=Mukta:wght@800&display=swap" rel="stylesheet">
@@ -64,12 +71,10 @@ button:disabled{opacity:.6;cursor:wait}
 .rail figcaption{font-size:15px;line-height:1.35;color:var(--dim);margin-top:10px}
 .rail figcaption b{display:block;color:var(--ink);font-weight:600}
 .rail figure:nth-child(2){margin-top:56px}
-.how{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:44px}
-.how h2{font:400 26px/1.1 Anton,sans-serif;text-transform:uppercase;margin:0 0 6px}
-.how p{margin:0;color:var(--dim)}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--dim)}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "signup" "rail";row-gap:28px}}
-@media(max-width:600px){.lede{margin-bottom:16px}.how{grid-template-columns:minmax(0,1fr);gap:20px}.rail{gap:12px}.rail figure:nth-child(2){margin-top:28px}.rail figcaption{font-size:14px}}
+/* phones: a compact strip of both tees before the form, so the shirt comes before the ask */
+@media(max-width:600px){.hero{grid-template-areas:"intro" "rail" "signup";row-gap:20px}.lede{margin-bottom:0}.rail{gap:12px}.rail figure{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}.rail figure:nth-child(2){margin-top:0}.rail img{border-radius:4px}.rail figcaption{font-size:13px;margin-top:0}}
 </style>
 </head>
 <body>
@@ -86,10 +91,11 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
     <div class="signup">
       <div class="deal">
         <span class="pct">15%</span>
-        <p><strong>off your first order</strong>Join the waitlist and we'll email you a 15% discount code when the first drop goes live.</p>
+        <p><strong>off your first order</strong>Join the waitlist to hear the launch date first, and we'll email you a 15% discount code when the drop goes live.</p>
       </div>
       <form id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="waitlist">
+        <input type="hidden" name="replaces" id="replaces" value="">
         <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label for="email">Email address</label>
         <div class="row">
@@ -118,12 +124,6 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
     </div>
   </main>
 
-  <section class="how">
-    <div><h2>Join</h2><p>Leave your email. That's it, no account needed.</p></div>
-    <div><h2>Hear first</h2><p>Waitlist members get the launch date before anyone else.</p></div>
-    <div><h2>Save 15%</h2><p>Your discount code arrives by email on launch day.</p></div>
-  </section>
-
   <footer>© 2026 Sanskari Club</footer>
 </div>
 <script>
@@ -135,7 +135,10 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
   const done = document.getElementById('done');
   // type=email allows "bob@example"; a code sent there is lost, so require a dot in the domain
   const valid = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-  const fail = (text) => { msg.textContent = text; email.setAttribute('aria-invalid', 'true'); email.focus(); };
+  const replaces = document.getElementById('replaces');
+  let joined = '';
+  // invalid=false for network errors: the email itself is fine
+  const fail = (text, invalid = true) => { msg.textContent = text; if (invalid) email.setAttribute('aria-invalid', 'true'); email.focus(); };
   email.addEventListener('input', () => { email.removeAttribute('aria-invalid'); msg.textContent = ''; });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -153,17 +156,22 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
       });
       if (!r.ok) throw new Error(r.status);
       msg.textContent = '';
+      email.removeAttribute('aria-invalid');
+      joined = v;
+      replaces.value = '';
       document.getElementById('who').textContent = v;
       form.hidden = true;
       done.hidden = false;
       done.focus();
     } catch {
-      fail("That didn't go through. Your email is still here, so tap Join again in a moment.");
+      fail("That didn't go through. Your email is still here, so try Join the waitlist again in a moment.", false);
     } finally {
       btn.disabled = false;
     }
   });
   document.getElementById('change').addEventListener('click', () => {
+    // the next signup carries the old address, so the owner can delete the wrong entry in Netlify
+    replaces.value = joined;
     done.hidden = true;
     form.hidden = false;
     email.select();
