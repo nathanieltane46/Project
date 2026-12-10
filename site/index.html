@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanskari Club · Raised right. Mostly.</title>
+<meta name="description" content="Hindu and desi humour tees for people who were raised right. Mostly.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><text y='9' font-size='9'>🪔</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bone: #efe9dc; --ink: #141414; --saffron: #e08a2c; --muted: #6d665b; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Mukta", system-ui, sans-serif; background: var(--bone); color: var(--ink); line-height: 1.5; }
+  img { display: block; width: 100%; height: auto; }
+  a { color: inherit; }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(20px, 5vw, 64px); }
+  .mark { font-family: "Anton", sans-serif; font-size: 22px; letter-spacing: .08em; text-decoration: none; }
+  .mark span { color: var(--saffron); }
+  nav a { font-weight: 600; text-decoration: none; margin-left: 24px; font-size: 15px; }
+  nav a:hover { color: var(--saffron); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; padding: clamp(24px, 5vw, 64px); }
+  .eyebrow { font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: 13px; color: var(--saffron); }
+  h1 { font-family: "Anton", sans-serif; font-weight: 400; font-size: clamp(56px, 10vw, 136px); line-height: .92; text-transform: uppercase; margin: 16px 0 24px; }
+  h1 em { font-style: normal; color: var(--saffron); }
+  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 34ch; }
+  .cta { display: inline-block; margin-top: 32px; background: var(--ink); color: var(--bone); padding: 16px 28px; border-radius: 999px; font-weight: 800; text-decoration: none; letter-spacing: .04em; transition: transform .2s, background .2s; }
+  .cta:hover { background: var(--saffron); transform: translateY(-2px); }
+  .hero-img { border-radius: 24px; overflow: hidden; background: #d9d2c3; aspect-ratio: 1; }
+  .hero-img img { height: 100%; object-fit: cover; }
+
+  .ticker { background: var(--ink); color: var(--bone); overflow: hidden; white-space: nowrap; padding: 14px 0; font-family: "Anton", sans-serif; font-size: 22px; letter-spacing: .06em; }
+  .ticker div { display: inline-block; animation: slide 28s linear infinite; }
+  .ticker span { margin: 0 28px; }
+  .ticker b { color: var(--saffron); font-weight: 400; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  .drop { padding: clamp(48px, 8vw, 112px) clamp(20px, 5vw, 64px); }
+  .drop h2 { font-family: "Anton", sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 64px); text-transform: uppercase; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+  .card figure { border-radius: 20px; overflow: hidden; background: #e4dccb; }
+  .card figure img { transition: transform .5s ease; }
+  .card:hover figure img { transform: scale(1.04); }
+  .card h3 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 28px; text-transform: uppercase; letter-spacing: .02em; margin-top: 18px; }
+  .card p { color: var(--muted); }
+  .tag { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 12px; }
+
+  .about { background: var(--saffron); padding: clamp(48px, 8vw, 104px) clamp(20px, 5vw, 64px); text-align: center; }
+  .about p { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: clamp(30px, 4.5vw, 56px); line-height: 1.05; max-width: 22ch; margin: 0 auto; }
+
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px clamp(20px, 5vw, 64px); font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    nav a:not(:last-child) { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-img { order: -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ticker div, .card figure img { animation: none; transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="#">SANSKARI <span>CLUB</span></a>
+  <nav><a href="#drop">Drop 01</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Desi humour, sewn in cotton</p>
+      <h1>Raised right.<br><em>Mostly.</em></h1>
+      <p class="lede">Tees for everyone whose mum has an opinion about their life choices. Pure cotton, loud prints, zero apologies.</p>
+      <a class="cta" href="#drop">See the drop</a>
+    </div>
+    <div class="hero-img"><img src="img/sanskari-tee.jpg" alt="Black oversized tee with संस्कारी and Sanskari Club printed in cream, plus the tagline Raised right. Mostly."></div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div>
+      <span>5 MINUTE PUJA</span><b>✦</b><span>IT WAS 2 HOURS</span><b>✦</b><span>RAISED RIGHT. MOSTLY.</span><b>✦</b><span>संस्कारी</span><b>✦</b>
+      <span>5 MINUTE PUJA</span><b>✦</b><span>IT WAS 2 HOURS</span><b>✦</b><span>RAISED RIGHT. MOSTLY.</span><b>✦</b><span>संस्कारी</span><b>✦</b>
+    </div>
+  </div>
+
+  <section class="drop" id="drop">
+    <h2>Drop 01</h2>
+    <div class="grid">
+      <article class="card">
+        <figure><img src="img/sanskari-tee.jpg" alt="Sanskari Club tee, back print" loading="lazy"></figure>
+        <h3>Sanskari Club</h3>
+        <p>संस्कारी in big cream letters across the back. The lotus says the rest.</p>
+        <span class="tag">Coming soon</span>
+      </article>
+      <article class="card">
+        <figure><img src="img/puja-tee.jpg" alt="Bone oversized tee reading 5 Minute Puja, it was 2 hours" loading="lazy"></figure>
+        <h3>5 Minute Puja</h3>
+        <p>It was 2 hours. Every family knows it. Now it's on your chest.</p>
+        <span class="tag">Coming soon</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <p>Built for anyone who was raised with a diya, a dal and a lot of "beta, what will people say?"</p>
+  </section>
+</main>
+
+<footer>
+  <span>© Sanskari Club</span>
+  <span>Raised right. Mostly.</span>
+</footer>
+
+</body>
+</html>
