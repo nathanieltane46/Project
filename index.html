@@ -35,7 +35,7 @@ header{padding-block:22px}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"intro rail" "signup rail";column-gap:clamp(28px,5vw,72px);align-items:start;padding-block:clamp(8px,3vw,40px) clamp(40px,6vw,88px)}
 .intro{grid-area:intro;align-self:end}
 .signup{grid-area:signup}
-.rail{grid-area:rail;align-self:center}
+.rail{grid-area:rail;align-self:start;margin-top:clamp(0px,3vw,40px)}
 .dev{font:800 clamp(56px,9vw,120px)/.9 Mukta,sans-serif;margin:0}
 h1{font:400 clamp(38px,5vw,64px)/1 Anton,sans-serif;text-transform:uppercase;margin:12px 0 16px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--saffron)}
@@ -59,6 +59,12 @@ button:disabled{opacity:.6;cursor:wait}
 .fine{font-size:14px;color:var(--dim);margin:0}
 .hp{position:absolute;left:-9999px}
 .done{border:1.5px solid var(--saffron);border-radius:6px;padding:20px 22px}
+.done:focus{outline:none}
+.replacing{font-size:15px;margin:0;color:var(--dim)}
+.replacing b{color:var(--ink);overflow-wrap:anywhere}
+.links{display:flex;gap:20px;flex-wrap:wrap}
+.hint{font:inherit;font-size:15px;min-height:0;padding:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hint:hover{background:none;color:var(--saffron)}
 .done h2{font:400 30px/1.05 Anton,sans-serif;text-transform:uppercase;margin:0 0 8px}
 .done p{margin:0 0 12px}
 .done b{overflow-wrap:anywhere}
@@ -74,7 +80,7 @@ button:disabled{opacity:.6;cursor:wait}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--dim)}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "signup" "rail";row-gap:28px}}
 /* phones: a compact strip of both tees before the form, so the shirt comes before the ask */
-@media(max-width:600px){.hero{grid-template-areas:"intro" "rail" "signup";row-gap:20px}.lede{margin-bottom:0}.rail{gap:12px}.rail figure{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center}.rail figure:nth-child(2){margin-top:0}.rail img{border-radius:4px}.rail figcaption{font-size:13px;margin-top:0}}
+@media(max-width:600px){.hero{grid-template-areas:"intro" "rail" "signup";row-gap:16px}.dev{font-size:48px}h1{margin:10px 0 12px}.lede{margin-bottom:0}.rail{gap:12px;margin-top:0}.rail figure:nth-child(2){margin-top:0}.rail figcaption{font-size:14px;margin-top:6px}.rail figcaption span{display:none}.rail img{aspect-ratio:5/4}.pct{font-size:52px}.signup{gap:14px}.row button{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -97,13 +103,16 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
         <input type="hidden" name="form-name" value="waitlist">
         <input type="hidden" name="replaces" id="replaces" value="">
         <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="replacing" id="replacing" hidden>Replacing <b id="old"></b></p>
         <label for="email">Email address</label>
         <div class="row">
           <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="msg">
           <button id="join" type="submit">Join the waitlist</button>
         </div>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
-        <p class="fine">No spam. Unsubscribe any time.</p>
+        <p class="fine" id="typo" hidden>Did you mean <button class="hint" id="fix" type="button"></button>?</p>
+        <button class="link" id="keep" type="button" hidden>Keep my original email</button>
+        <p class="fine">We only email you about the launch and your code. Reply to any email to get off the list.</p>
       </form>
       <div class="done" id="done" hidden tabindex="-1">
         <h2>You're on the list.</h2>
@@ -114,12 +123,12 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 
     <div class="rail">
       <figure>
-        <img src="img/sanskari-tee.jpg" alt="Black tee with संस्कारी, Sanskari Club and 'Raised right. Mostly.' printed in bone with an orange lotus" width="1024" height="1024">
-        <figcaption><b>Raised right. Mostly.</b>Sanskari Club tee, washed black</figcaption>
+        <img src="img/sanskari-tee-600.jpg" srcset="img/sanskari-tee-600.jpg 600w, img/sanskari-tee.jpg 1024w" sizes="(max-width:600px) 45vw, 30vw" alt="Black tee with संस्कारी, Sanskari Club and 'Raised right. Mostly.' printed in bone with an orange lotus" width="1024" height="1024">
+        <figcaption><b>Raised right. Mostly.</b><span>Sanskari Club tee, washed black</span></figcaption>
       </figure>
       <figure>
-        <img src="img/puja-tee.jpg" alt="Off-white tee reading '5 Minute Puja (it was 2 hours)' with a diya illustration" width="1024" height="1024">
-        <figcaption><b>5 minute puja (it was 2 hours)</b>Puja tee, bone</figcaption>
+        <img src="img/puja-tee-600.jpg" srcset="img/puja-tee-600.jpg 600w, img/puja-tee.jpg 1024w" sizes="(max-width:600px) 45vw, 30vw" alt="Off-white tee reading '5 Minute Puja (it was 2 hours)' with a diya illustration" width="1024" height="1024">
+        <figcaption><b>5 minute puja (it was 2 hours)</b><span>Puja tee, bone</span></figcaption>
       </figure>
     </div>
   </main>
@@ -139,7 +148,39 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
   let joined = '';
   // invalid=false for network errors: the email itself is fine
   const fail = (text, invalid = true) => { msg.textContent = text; if (invalid) email.setAttribute('aria-invalid', 'true'); email.focus(); };
-  email.addEventListener('input', () => { email.removeAttribute('aria-invalid'); msg.textContent = ''; });
+  // soft typo check: a code sent to gmial.com is lost, but never block an address we don't recognise
+  const DOMAINS = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com'];
+  const dist = (a, b) => {
+    let row = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) {
+      let prev = row[0]; row[0] = i;
+      for (let j = 1; j <= b.length; j++) { const t = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] !== b[j - 1])); prev = t; }
+    }
+    return row[b.length];
+  };
+  const suggest = (v) => {
+    const at = v.lastIndexOf('@'); if (at < 1) return '';
+    const d = v.slice(at + 1).toLowerCase();
+    if (DOMAINS.includes(d)) return '';
+    const near = DOMAINS.find((k) => dist(d, k) <= 2);
+    return near ? v.slice(0, at + 1) + near : '';
+  };
+  console.assert(suggest('a@gmial.com') === 'a@gmail.com' && suggest('a@gmail.co') === 'a@gmail.com' && suggest('a@gmail.com') === '' && suggest('a@company.in') === '', 'suggest self-check');
+  const typo = document.getElementById('typo');
+  const fix = document.getElementById('fix');
+  const checkTypo = () => { const s = suggest(email.value.trim()); fix.textContent = s; typo.hidden = !s; };
+  email.addEventListener('change', checkTypo);
+  fix.addEventListener('click', () => { email.value = fix.textContent; typo.hidden = true; email.focus(); });
+  // "Change it" mode: say what is being replaced, and offer a way back
+  const keep = document.getElementById('keep');
+  const changing = (on) => {
+    replaces.value = on ? joined : '';
+    document.getElementById('old').textContent = on ? joined : '';
+    document.getElementById('replacing').hidden = !on;
+    keep.hidden = !on;
+    btn.textContent = on ? 'Update my email' : 'Join the waitlist';
+  };
+  email.addEventListener('input', () => { email.removeAttribute('aria-invalid'); msg.textContent = ''; typo.hidden = true; });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const v = email.value.trim();
@@ -158,7 +199,8 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
       msg.textContent = '';
       email.removeAttribute('aria-invalid');
       joined = v;
-      replaces.value = '';
+      changing(false);
+      typo.hidden = true;
       document.getElementById('who').textContent = v;
       form.hidden = true;
       done.hidden = false;
@@ -171,10 +213,18 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
   });
   document.getElementById('change').addEventListener('click', () => {
     // the next signup carries the old address, so the owner can delete the wrong entry in Netlify
-    replaces.value = joined;
+    changing(true);
     done.hidden = true;
     form.hidden = false;
     email.select();
+  });
+  keep.addEventListener('click', () => {
+    changing(false);
+    email.value = joined;
+    msg.textContent = '';
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
   });
 }
 </script>
