@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Archivo Black"; }
+    #root svg { position: absolute; inset: 0; }
+
+    #s3-clock { position: absolute; left: 0; width: 1080px; top: 330px; text-align: center; color: #fff; font-size: 130px; }
+    #s3-k { position: absolute; left: 0; width: 1080px; top: 300px; text-align: center; font-family: "Nunito"; font-weight: 900; font-size: 34px; letter-spacing: .2em; color: #ffd43b; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+
+
+
+    </svg>
+    <div id="s3-k">FALL TIME</div><div id="s3-clock">00:00</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = {};
+      const st = (id) => {
+        if (!S[id]) { const el = document.getElementById(id), d = el.dataset;
+          S[id] = { el, tx: +d.tx, ty: +d.ty, a: +d.a, sx: +d.sx, sy: +d.sy }; }
+        return S[id];
+      };
+      const tf = (s) => `translate(${s.tx} ${s.ty}) rotate(${s.a}) scale(${s.sx} ${s.sy})`;
+      // rig joint: tween the SVG transform attribute from its last state
+      function P(id, at, dur, props, ease) {
+        const s = st(id), from = tf(s); Object.assign(s, props);
+        tl.fromTo(s.el, { attr: { transform: from } }, { attr: { transform: tf(s) }, duration: dur, ease, immediateRender: false }, at);
+      }
+      function O(sel, at, dur, a, b) {
+        tl.fromTo(sel, { opacity: a }, { opacity: b, duration: dur, ease: "none", immediateRender: false }, at);
+      }
+      const ck = document.getElementById("s3-clock"), m = { v: 0 };
+      tl.fromTo(m, { v: 0 }, { v: 42 * 60, duration: 1.35, ease: "power1.inOut", immediateRender: false,
+        onUpdate: () => { const s = Math.round(m.v); ck.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); } }, 0);
+      tl.fromTo("#s3-clock", { scale: 1 }, { scale: 1.18, color: "#ffd43b", duration: .15, yoyo: true, repeat: 1, immediateRender: false }, 1.35);
+
+      tl.set({}, {}, 1.65);
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>
