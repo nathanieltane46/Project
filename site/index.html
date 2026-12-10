@@ -12,15 +12,15 @@
 <style>
   :root { --bone: #efe9dc; --ink: #141414; --saffron: #e08a2c; --muted: #6d665b; }
   * { box-sizing: border-box; margin: 0; }
-  body { font-family: "Mukta", system-ui, sans-serif; background: var(--bone); color: var(--ink); line-height: 1.5; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; font-family: "Mukta", system-ui, sans-serif; background: var(--bone); color: var(--ink); line-height: 1.5; }
   img { display: block; width: 100%; height: auto; }
   a { color: inherit; }
 
   header { display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(20px, 5vw, 64px); }
-  .mark { font-family: "Anton", sans-serif; font-size: 22px; letter-spacing: .08em; text-decoration: none; }
+  .mark { display: inline-block; padding: 10px 0; font-family: "Anton", sans-serif; font-size: 22px; letter-spacing: .08em; text-decoration: none; }
   .mark span { color: var(--saffron); }
-  nav a { font-weight: 600; text-decoration: none; margin-left: 24px; font-size: 15px; }
-  nav a:hover { color: var(--saffron); }
+  nav a { display: inline-block; padding: 12px 0; font-weight: 600; text-decoration: none; margin-left: 24px; font-size: 15px; }
 
   .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; padding: clamp(24px, 5vw, 64px); }
   .eyebrow { font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: 13px; color: var(--saffron); }
@@ -28,7 +28,6 @@
   h1 em { font-style: normal; color: var(--saffron); }
   .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 34ch; }
   .cta { display: inline-block; margin-top: 32px; background: var(--ink); color: var(--bone); padding: 16px 28px; border-radius: 999px; font-weight: 800; text-decoration: none; letter-spacing: .04em; transition: transform .2s, background .2s; }
-  .cta:hover { background: var(--saffron); transform: translateY(-2px); }
   .hero-img { border-radius: 24px; overflow: hidden; background: #d9d2c3; aspect-ratio: 1; }
   .hero-img img { height: 100%; object-fit: cover; }
 
@@ -43,7 +42,6 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
   .card figure { border-radius: 20px; overflow: hidden; background: #e4dccb; }
   .card figure img { transition: transform .5s ease; }
-  .card:hover figure img { transform: scale(1.04); }
   .card h3 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 28px; text-transform: uppercase; letter-spacing: .02em; margin-top: 18px; }
   .card p { color: var(--muted); }
   .tag { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 12px; }
@@ -53,10 +51,20 @@
 
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px clamp(20px, 5vw, 64px); font-size: 14px; color: var(--muted); }
 
+  /* hover effects only where a real pointer exists, so they don't stick after a tap */
+  @media (hover: hover) {
+    nav a:hover { color: var(--saffron); }
+    .cta:hover { background: var(--saffron); transform: translateY(-2px); }
+    .card:hover figure img { transform: scale(1.04); }
+  }
+  .cta:active { transform: scale(.97); }
+
   @media (max-width: 760px) {
     nav a:not(:last-child) { display: none; }
     .hero { grid-template-columns: 1fr; }
-    .hero-img { order: -1; }
+    .hero-img { order: -1; aspect-ratio: 4 / 3; }
+    .cta { display: block; text-align: center; }
+    .ticker { font-size: 18px; }
   }
   @media (prefers-reduced-motion: reduce) { .ticker div, .card figure img { animation: none; transition: none; } }
 </style>
