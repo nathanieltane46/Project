@@ -189,13 +189,19 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
     btn.disabled = true;
     msg.textContent = 'Adding you…';
     try {
-      // Netlify Forms takes a urlencoded POST to any page of the site
-      const r = await fetch('/', {
+      // Brevo first: if it fails, nothing is saved and the visitor can simply retry
+      const b = await fetch('/.netlify/functions/join', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: v, replaces: replaces.value})
+      });
+      if (!b.ok) throw new Error(b.status);
+      // Netlify Forms keeps a copy of every signup as a backup; a failure here doesn't block the visitor
+      fetch('/', {
         method: 'POST',
         headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         body: new URLSearchParams(new FormData(form)).toString()
-      });
-      if (!r.ok) throw new Error(r.status);
+      }).catch(() => {});
       msg.textContent = '';
       email.removeAttribute('aria-invalid');
       joined = v;
