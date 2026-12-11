@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    /* middle third only: clear of the top 250 px and bottom 350 px */
+    .cap { position: absolute; left: 190px; width: 700px; top: 1060px; text-align: center; font-family: "Playfair Display"; font-weight: 700;
+      font-size: 62px; line-height: 1.18; color: #fff; opacity: 0;
+      text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 4px 26px rgba(0,0,0,.6); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap" id="cap0">Why did every light go out?</div>
+    <div class="cap" id="cap1">Only one house is still lit.</div>
+    <div class="cap" id="cap2">The moon's lantern was taken.</div>
+    <div class="cap" id="cap3">Who has the moon's lantern?</div>
+    <div class="cap" id="cap4">The badger took it. But why?</div>
+    <div class="cap" id="cap5">Can it be fixed before dawn?</div>
+    <div class="cap" id="cap6">The cub is still coughing.</div>
+    <div class="cap" id="cap7">What was the moon before it was a lantern?</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cap0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out", immediateRender: false }, 0.3);
+      tl.to("#cap0", { opacity: 0, duration: .3, ease: "power1.in" }, 3.40);
+      tl.set("#cap0", { visibility: "hidden" }, 3.70);
+      tl.fromTo("#cap1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out", immediateRender: false }, 4.5);
+      tl.to("#cap1", { opacity: 0, duration: .3, ease: "power1.in" }, 8.40);
+      tl.set("#cap1", { visibility: "hidden" }, 8.70);
+      tl.fromTo("#cap2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out", immediateRender: false }, 9.6);
+      tl.to("#cap2", { opacity: 0, duration: .3, ease: "power1.in" }, 14.40);
+      tl.set("#cap2", { visibility: "hidden" }, 14.70);
+      tl.fromTo("#cap3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out", immediateRender: false }, 15.5);
+      tl.to("#cap3", { opacity: 0, duration: .3, ease: "power1.in" }, 20.40);
+      tl.set("#cap3", { visibility: "hidden" }, 20.70);
+      tl.fromTo("#cap4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out", immediateRender: false }, 21.5);
+      tl.to("#cap4", { opacity: 0, duration: .3, ease: "power1.in" }, 26.40);
+      tl.set("#cap4", { visibility: "hidden" }, 26.70);
+      tl.fromTo("#cap5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out", immediateRender: false }, 27.6);
+      tl.to("#cap5", { opacity: 0, duration: .3, ease: "power1.in" }, 33.40);
+      tl.set("#cap5", { visibility: "hidden" }, 33.70);
+      tl.fromTo("#cap6", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out", immediateRender: false }, 34.6);
+      tl.to("#cap6", { opacity: 0, duration: .3, ease: "power1.in" }, 39.40);
+      tl.set("#cap6", { visibility: "hidden" }, 39.70);
+      tl.fromTo("#cap7", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .45, ease: "power2.out", immediateRender: false }, 40.6);
+      tl.to("#cap7", { opacity: 0, duration: .3, ease: "power1.in" }, 44.40);
+      tl.set("#cap7", { visibility: "hidden" }, 44.70);
+      tl.set({}, {}, 45.0);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

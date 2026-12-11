@@ -1,0 +1,41 @@
+{
+ "vo": [
+  0.3,
+  4.5,
+  9.6,
+  15.5,
+  21.5,
+  27.6,
+  34.6,
+  40.6
+ ],
+ "vo_len": [
+  2.01,
+  2.52,
+  2.58,
+  2.24,
+  2.26,
+  2.24,
+  2.09,
+  2.84
+ ],
+ "coughs": [
+  30.7,
+  32.1,
+  33.4,
+  35.2,
+  37.9,
+  39.2
+ ],
+ "lines": [
+  "Why did every light go out?",
+  "Only one house is still lit.",
+  "The moon's lantern was taken.",
+  "Who has the moon's lantern?",
+  "The badger took it. But why?",
+  "Can it be fixed before dawn?",
+  "The cub is still coughing.",
+  "What was the moon before it was a lantern?"
+ ],
+ "total": 45.0
+}
