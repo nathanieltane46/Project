@@ -91,6 +91,8 @@ def limit(x, ceil=.89, look=240):  # look-ahead peak limiter: gain is the window
     g = np.lib.stride_tricks.sliding_window_view(np.concatenate([g[-look:], g, g[:look]]), 2 * look + 1).min(axis=1)
     k = np.hanning(look); k /= k.sum(); gs = np.convolve(np.concatenate([g[-look:], g, g[:look]]), k, "same")[look:-look]
     return x * np.minimum(gs, g)
+for _ in range(3):  # bring the whole mix to -14 LUFS; the limiter shaves a little, so correct and re-measure
+    mix = mix * 10 ** ((-14 - lufs(limit(mix))) / 20)
 mix = limit(mix)
 write("assets/audio/soundtrack.wav", mix, "pcm_s16le")
 write("assets/audio/stem-voice.wav", limit(voice), "pcm_s16le"); write("assets/audio/stem-music.wav", music, "pcm_s16le")
